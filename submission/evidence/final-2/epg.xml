@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tv SYSTEM "xmltv.dtd">
+<tv generator-info-name="fastchan">
+  <channel id="campus-fast-after-class"><display-name>Campus FAST After Class</display-name></channel>
+  <programme start="20261208082550 +0000" stop="20261208082810 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208082810 +0000" stop="20261208082936 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208082936 +0000" stop="20261208083141 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208083141 +0000" stop="20261208083402 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208083402 +0000" stop="20261208083527 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208083527 +0000" stop="20261208083732 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208083732 +0000" stop="20261208083953 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208083953 +0000" stop="20261208084118 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208084118 +0000" stop="20261208084323 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208084323 +0000" stop="20261208084544 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208084544 +0000" stop="20261208084709 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208084709 +0000" stop="20261208084914 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208084914 +0000" stop="20261208085135 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208085135 +0000" stop="20261208085300 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208085300 +0000" stop="20261208085505 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208085505 +0000" stop="20261208085726 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208085726 +0000" stop="20261208085851 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208085851 +0000" stop="20261208090056 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208090056 +0000" stop="20261208090317 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208090317 +0000" stop="20261208090442 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208090442 +0000" stop="20261208090647 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208090647 +0000" stop="20261208090908 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208090908 +0000" stop="20261208091033 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208091033 +0000" stop="20261208091238 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208091238 +0000" stop="20261208091459 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208091459 +0000" stop="20261208091624 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208091624 +0000" stop="20261208091829 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208091829 +0000" stop="20261208092050 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208092050 +0000" stop="20261208092216 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208092216 +0000" stop="20261208092420 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208092420 +0000" stop="20261208092641 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208092641 +0000" stop="20261208092807 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208092807 +0000" stop="20261208093011 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208093011 +0000" stop="20261208093232 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208093232 +0000" stop="20261208093358 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208093358 +0000" stop="20261208093602 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208093602 +0000" stop="20261208093823 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208093823 +0000" stop="20261208093949 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208093949 +0000" stop="20261208094153 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208094153 +0000" stop="20261208094414 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208094414 +0000" stop="20261208094540 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208094540 +0000" stop="20261208094744 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208094744 +0000" stop="20261208095005 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208095005 +0000" stop="20261208095131 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208095131 +0000" stop="20261208095335 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208095335 +0000" stop="20261208095556 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208095556 +0000" stop="20261208095722 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208095722 +0000" stop="20261208095926 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208095926 +0000" stop="20261208100147 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208100147 +0000" stop="20261208100313 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208100313 +0000" stop="20261208100517 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208100517 +0000" stop="20261208100738 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208100738 +0000" stop="20261208100904 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208100904 +0000" stop="20261208101108 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208101108 +0000" stop="20261208101329 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208101329 +0000" stop="20261208101455 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208101455 +0000" stop="20261208101659 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208101659 +0000" stop="20261208101920 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208101920 +0000" stop="20261208102046 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208102046 +0000" stop="20261208102250 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208102250 +0000" stop="20261208102511 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208102511 +0000" stop="20261208102637 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208102637 +0000" stop="20261208102842 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208102842 +0000" stop="20261208103102 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208103102 +0000" stop="20261208103228 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208103228 +0000" stop="20261208103433 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208103433 +0000" stop="20261208103653 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208103653 +0000" stop="20261208103819 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208103819 +0000" stop="20261208104024 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208104024 +0000" stop="20261208104244 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208104244 +0000" stop="20261208104410 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208104410 +0000" stop="20261208104615 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208104615 +0000" stop="20261208104835 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208104835 +0000" stop="20261208105001 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208105001 +0000" stop="20261208105206 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208105206 +0000" stop="20261208105426 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208105426 +0000" stop="20261208105552 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208105552 +0000" stop="20261208105757 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208105757 +0000" stop="20261208110018 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208110018 +0000" stop="20261208110143 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208110143 +0000" stop="20261208110348 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208110348 +0000" stop="20261208110609 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208110609 +0000" stop="20261208110734 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208110734 +0000" stop="20261208110939 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208110939 +0000" stop="20261208111200 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208111200 +0000" stop="20261208111325 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208111325 +0000" stop="20261208111530 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208111530 +0000" stop="20261208111751 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208111751 +0000" stop="20261208111916 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208111916 +0000" stop="20261208112121 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+  <programme start="20261208112121 +0000" stop="20261208112342 +0000" channel="campus-fast-after-class">
+    <title lang="en">MITx Circuits and Electronics</title>
+    <desc lang="en">Meet the faculty and see what the introductory MITx circuits course covers.</desc>
+    <category lang="en">Education</category>
+  </programme>
+  <programme start="20261208112342 +0000" stop="20261208112507 +0000" channel="campus-fast-after-class">
+    <title lang="en">American University Students Talk About Wikipedia</title>
+    <desc lang="en">Students share their experiences with Wikipedia in a series of short interviews.</desc>
+    <category lang="en">News</category>
+  </programme>
+  <programme start="20261208112507 +0000" stop="20261208112712 +0000" channel="campus-fast-after-class">
+    <title lang="en">University of Leeds Baxter Robot Demonstration</title>
+    <desc lang="en">Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project.</desc>
+    <category lang="en">Science</category>
+  </programme>
+</tv>

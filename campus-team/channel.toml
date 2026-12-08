@@ -1,0 +1,62 @@
+[channel]
+name = "Campus FAST"
+id = "campus-fast"
+language = "en"
+segment_duration = 4
+window_segments = 6
+epoch = "2026-01-01T00:00:00Z"
+work_dir = ".fastchan-team"
+
+[slate]
+file = "../mychannel/assets/slate.mp4"
+
+[ads]
+default_break_duration = 12
+frequency_cap_per_hour = 2
+
+[[program]]
+id = "lecture"
+title = "MITx Circuits and Electronics"
+description = "Meet the faculty and see what the introductory MITx circuits course covers."
+genre = "Education"
+file = "assets/lecture.mp4"
+breaks = [76.5]
+
+[[program]]
+id = "campus-news"
+title = "American University Students Talk About Wikipedia"
+description = "Students share their experiences with Wikipedia in a series of short interviews."
+genre = "News"
+file = "assets/campus-news.mp4"
+breaks = [22.0]
+
+[[program]]
+id = "club"
+title = "University of Leeds Baxter Robot Demonstration"
+description = "Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project."
+genre = "Science"
+file = "assets/club.mp4"
+breaks = [58.5]
+
+[[ad]]
+id = "fest"
+advertiser = "Campus Fest (demo promo)"
+file = "../mychannel/assets/ad_fest.mp4"
+targeting = { geo = ["IN"] }
+weight = 3
+
+[[ad]]
+id = "canteen"
+advertiser = "Campus Canteen (demo promo)"
+file = "../mychannel/assets/ad_canteen.mp4"
+targeting = { device = ["mobile"] }
+weight = 2
+
+[[ad]]
+id = "library"
+advertiser = "Campus Library (demo promo)"
+file = "../mychannel/assets/ad_library.mp4"
+weight = 1
+
+[schedule]
+order = ["lecture", "campus-news", "club"]

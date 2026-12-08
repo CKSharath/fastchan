@@ -1,0 +1,318 @@
+{
+  "browser": "158.0.8127.108",
+  "case": "beacon-reload",
+  "synthetic_clock_phase": true,
+  "errors": [],
+  "sessions": [
+    "webm5o8ky",
+    "webqmekt8"
+  ],
+  "asset_list_requests": [],
+  "asset_playlists": [],
+  "playing_events": [
+    {
+      "event": "seeking",
+      "time": 1796596441.626,
+      "mediaTime": 12.081,
+      "state": "idle",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596441.715,
+      "mediaTime": 12.081,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:12164/media/codecs101/00001.ts"
+    },
+    {
+      "event": "seeked",
+      "time": 1796596441.715,
+      "mediaTime": 12.081,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "playing",
+      "time": 1796596441.721,
+      "mediaTime": 12.081653,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596441.779,
+      "mediaTime": 12.100039,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:12164/media/codecs101/00002.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596445.78,
+      "mediaTime": 16.099556,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:12164/media/codecs101/00003.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596449.778,
+      "mediaTime": 20.098004,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:12164/media/codecs101/00004.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596453.779,
+      "mediaTime": 24.099667,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:12164/media/codecs101/00005.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596457.778,
+      "mediaTime": 28.09878,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:12164/media/codecs101/00006.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596461.78,
+      "mediaTime": 32.099243,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:12164/media/codecs101/00007.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596463.778,
+      "mediaTime": 34.097521,
+      "state": "AD",
+      "fragment": "http://127.0.0.1:12164/ssai/ad/fest/00000.ts?s=webm5o8ky&b=6&i=0&n=2"
+    }
+  ],
+  "beacons": [
+    {
+      "time": 1796596453.579,
+      "session": "webm5o8ky",
+      "break": 6,
+      "ad": "fest",
+      "event": "impression"
+    },
+    {
+      "time": 1796596457.579,
+      "session": "webm5o8ky",
+      "break": 6,
+      "ad": "fest",
+      "event": "midpoint"
+    },
+    {
+      "time": 1796596457.579,
+      "session": "webm5o8ky",
+      "break": 6,
+      "ad": "fest",
+      "event": "complete"
+    },
+    {
+      "time": 1796596461.579,
+      "session": "webm5o8ky",
+      "break": 6,
+      "ad": "canteen",
+      "event": "impression"
+    },
+    {
+      "time": 1796596461.579,
+      "session": "webm5o8ky",
+      "break": 6,
+      "ad": "canteen",
+      "event": "complete"
+    },
+    {
+      "time": 1796596463.891,
+      "session": "webqmekt8",
+      "break": 6,
+      "ad": "canteen",
+      "event": "impression"
+    },
+    {
+      "time": 1796596463.891,
+      "session": "webqmekt8",
+      "break": 6,
+      "ad": "canteen",
+      "event": "complete"
+    },
+    {
+      "time": 1796596463.925,
+      "session": "webqmekt8",
+      "break": 6,
+      "ad": "fest",
+      "event": "impression"
+    }
+  ],
+  "network": [
+    {
+      "url": "http://127.0.0.1:12164/",
+      "status": 200,
+      "wall_time": 1796596441.4520435
+    },
+    {
+      "url": "http://127.0.0.1:12164/status",
+      "status": 200,
+      "wall_time": 1796596441.513757
+    },
+    {
+      "url": "http://127.0.0.1:12164/channel/live.m3u8",
+      "status": 200,
+      "wall_time": 1796596441.5187094
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/live.m3u8?session=webm5o8ky&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596441.5814614
+    },
+    {
+      "url": "http://127.0.0.1:12164/media/codecs101/00001.ts",
+      "status": 200,
+      "wall_time": 1796596441.5928833
+    },
+    {
+      "url": "http://127.0.0.1:12164/media/codecs101/00002.ts",
+      "status": 200,
+      "wall_time": 1796596441.6321812
+    },
+    {
+      "url": "http://127.0.0.1:12164/media/codecs101/00003.ts",
+      "status": 200,
+      "wall_time": 1796596441.6462905
+    },
+    {
+      "url": "http://127.0.0.1:12164/media/codecs101/00004.ts",
+      "status": 200,
+      "wall_time": 1796596441.6563213
+    },
+    {
+      "url": "http://127.0.0.1:12164/status",
+      "status": 200,
+      "wall_time": 1796596444.4986594
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/live.m3u8?session=webm5o8ky&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596445.5799215
+    },
+    {
+      "url": "http://127.0.0.1:12164/media/codecs101/00005.ts",
+      "status": 200,
+      "wall_time": 1796596445.584382
+    },
+    {
+      "url": "http://127.0.0.1:12164/status",
+      "status": 200,
+      "wall_time": 1796596447.501055
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/live.m3u8?session=webm5o8ky&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596449.5785012
+    },
+    {
+      "url": "http://127.0.0.1:12164/media/codecs101/00006.ts",
+      "status": 200,
+      "wall_time": 1796596449.5855017
+    },
+    {
+      "url": "http://127.0.0.1:12164/media/codecs101/00007.ts",
+      "status": 200,
+      "wall_time": 1796596449.592502
+    },
+    {
+      "url": "http://127.0.0.1:12164/status",
+      "status": 200,
+      "wall_time": 1796596450.4996226
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/live.m3u8?session=webm5o8ky&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596451.577429
+    },
+    {
+      "url": "http://127.0.0.1:12164/status",
+      "status": 200,
+      "wall_time": 1796596453.4997277
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/live.m3u8?session=webm5o8ky&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596453.5783982
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/ad/fest/00000.ts?s=webm5o8ky&b=6&i=0&n=2",
+      "status": 200,
+      "wall_time": 1796596453.58441
+    },
+    {
+      "url": "http://127.0.0.1:12164/status",
+      "status": 200,
+      "wall_time": 1796596456.5016406
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/live.m3u8?session=webm5o8ky&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596457.5779665
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/ad/fest/00001.ts?s=webm5o8ky&b=6&i=1&n=2",
+      "status": 200,
+      "wall_time": 1796596457.5828524
+    },
+    {
+      "url": "http://127.0.0.1:12164/status",
+      "status": 200,
+      "wall_time": 1796596459.5015502
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/live.m3u8?session=webm5o8ky&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596461.5780518
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/ad/canteen/00000.ts?s=webm5o8ky&b=6&i=0&n=1",
+      "status": 200,
+      "wall_time": 1796596461.5820508
+    },
+    {
+      "url": "http://127.0.0.1:12164/status",
+      "status": 200,
+      "wall_time": 1796596462.5008993
+    },
+    {
+      "url": "http://127.0.0.1:12164/",
+      "status": 200,
+      "wall_time": 1796596463.7979918
+    },
+    {
+      "url": "http://127.0.0.1:12164/status",
+      "status": 200,
+      "wall_time": 1796596463.8437805
+    },
+    {
+      "url": "http://127.0.0.1:12164/channel/live.m3u8",
+      "status": 200,
+      "wall_time": 1796596463.8470173
+    },
+    {
+      "url": "http://127.0.0.1:12164/media/slate/00000.ts",
+      "status": 200,
+      "wall_time": 1796596463.8589272
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/live.m3u8?session=webqmekt8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596463.8873885
+    },
+    {
+      "url": "http://127.0.0.1:12164/ssai/ad/canteen/00000.ts?s=webqmekt8&b=6&i=0&n=1",
+      "status": 200,
+      "wall_time": 1796596463.8968096
+    }
+  ],
+  "player_log": "11:34:23 PM load /ssai/live.m3u8?session=webqmekt8&geo=IN&device=mobile\n11:34:23 PM load /channel/live.m3u8\n",
+  "media_time": 8
+}

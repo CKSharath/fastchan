@@ -1,0 +1,22 @@
+$kind: http-request
+name: ssai
+order: 2000
+method: GET
+url: '{{base_url}}/ssai/live.m3u8?session=postman-ssai&geo=IN&device=mobile'
+queryParams:
+  - key: session
+    value: 'postman-ssai'
+  - key: geo
+    value: 'IN'
+  - key: device
+    value: 'mobile'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('ssai matches the demo contract', function () {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.text()).to.match(/^#EXTM3U/);
+        pm.expect(pm.response.text()).to.include('#EXT-X-PROGRAM-DATE-TIME:');
+        pm.expect(pm.response.headers.get('Cache-Control')).to.equal('no-cache');
+      });

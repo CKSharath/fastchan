@@ -1,0 +1,10 @@
+programme,method,matched,false_positives,false_negatives,precision,recall
+codecs101,default,1,0,0,1.0,1.0
+codecs101,tuned,1,0,0,1.0,1.0
+codecs101,shot_boundary,1,1,0,0.5,1.0
+campus-news,default,1,0,0,1.0,1.0
+campus-news,tuned,1,0,0,1.0,1.0
+campus-news,shot_boundary,1,1,0,0.5,1.0
+robot-lab,default,1,0,0,1.0,1.0
+robot-lab,tuned,1,0,0,1.0,1.0
+robot-lab,shot_boundary,1,1,0,0.5,1.0

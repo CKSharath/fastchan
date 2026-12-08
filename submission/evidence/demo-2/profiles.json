@@ -1,0 +1,128 @@
+{
+  "media\\codecs101": [
+    {
+      "codec_name": "h264",
+      "profile": "Main",
+      "codec_type": "video",
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channel_layout": "stereo",
+      "r_frame_rate": "0/0"
+    }
+  ],
+  "media\\campus-news": [
+    {
+      "codec_name": "h264",
+      "profile": "Main",
+      "codec_type": "video",
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channel_layout": "stereo",
+      "r_frame_rate": "0/0"
+    }
+  ],
+  "media\\robot-lab": [
+    {
+      "codec_name": "h264",
+      "profile": "Main",
+      "codec_type": "video",
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channel_layout": "stereo",
+      "r_frame_rate": "0/0"
+    }
+  ],
+  "media\\ads\\fest": [
+    {
+      "codec_name": "h264",
+      "profile": "Main",
+      "codec_type": "video",
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channel_layout": "stereo",
+      "r_frame_rate": "0/0"
+    }
+  ],
+  "media\\ads\\canteen": [
+    {
+      "codec_name": "h264",
+      "profile": "Main",
+      "codec_type": "video",
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channel_layout": "stereo",
+      "r_frame_rate": "0/0"
+    }
+  ],
+  "media\\ads\\library": [
+    {
+      "codec_name": "h264",
+      "profile": "Main",
+      "codec_type": "video",
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channel_layout": "stereo",
+      "r_frame_rate": "0/0"
+    }
+  ],
+  "media\\slate": [
+    {
+      "codec_name": "h264",
+      "profile": "Main",
+      "codec_type": "video",
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "25/1"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channel_layout": "stereo",
+      "r_frame_rate": "0/0"
+    }
+  ]
+}

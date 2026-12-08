@@ -1,0 +1,146 @@
+{
+  "lecture": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Welcome_%286.002x-1%29.webm",
+    "file": "lecture.webm",
+    "sha256": "26b9a7a6d23c8fb379b6600c5c5b0d6d8c522e9458aed2d2e752ffc7549d47b8",
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "codec_type": "video",
+        "width": 640,
+        "height": 360,
+        "avg_frame_rate": "30000/1001"
+      },
+      {
+        "codec_name": "vorbis",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "128.759000"
+    },
+    "local": {
+      "file": "lecture.mp4",
+      "sha256": "11362ed0f8ca7e666c06f6581de6b756d7ac82570c033c3c19e847af9fe26bf0",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 640,
+          "height": 360,
+          "sample_aspect_ratio": "1:1",
+          "avg_frame_rate": "30000/1001"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "44100",
+          "channels": 2,
+          "avg_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "128.759025"
+      }
+    }
+  },
+  "campus-news": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/52/Students_talk_about_Wikipedia.webm",
+    "file": "campus-news.webm",
+    "sha256": "63fa85a6f394eb11fbf4aa668bea36faac2bc3ba89f7f1138a9f8ae6ada27e29",
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "codec_type": "video",
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "30000/1001"
+      },
+      {
+        "codec_name": "vorbis",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "73.610000"
+    },
+    "local": {
+      "file": "campus-news.mp4",
+      "sha256": "8d653203f619aade0c9d821510885e372c66c0c5e03c3d3533e5c85e69993937",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 870,
+          "height": 480,
+          "sample_aspect_ratio": "1:1",
+          "avg_frame_rate": "30000/1001"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "44100",
+          "channels": 2,
+          "avg_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "73.632018"
+      }
+    }
+  },
+  "club": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Baxter_full.webm",
+    "file": "club.webm",
+    "sha256": "4480a883ddcd9ef91c8302f63ab86fad4e667950f06243415ac0927380fbbe78",
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "25/1"
+      },
+      {
+        "codec_name": "vorbis",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "112.513000"
+    },
+    "local": {
+      "file": "club.mp4",
+      "sha256": "5dbf24f033b0c23ab54d56341d15be512750f429647932b118f61da8aac91972",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "sample_aspect_ratio": "1:1",
+          "avg_frame_rate": "25/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "44100",
+          "channels": 2,
+          "avg_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "112.516735"
+      }
+    }
+  }
+}

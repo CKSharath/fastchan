@@ -1,0 +1,57 @@
+No authorization data found. Please use the `postman login` command.
+Refer:https://learning.postman.com/docs/postman-cli/postman-cli-options/#postman-login
+
+Running your collection...
+postman
+
+Campus FAST local demo
+
+Root house
+
+  GET http://127.0.0.1:4960/channel/live.m3u8 [200 OK, 885 B, 170 ms]
+  Pass  house matches the demo contract
+
+Root ssai
+
+  GET http://127.0.0.1:4960/ssai/live.m3u8?session=postman-ssai&geo=IN&device=mobile [200 OK, 885 B, 3 ms]
+  Pass  ssai matches the demo contract
+
+Root sgai
+
+  GET http://127.0.0.1:4960/sgai/live.m3u8?session=postman-sgai&geo=IN&device=mobile [200 OK, 885 B, 2 ms]
+  Pass  sgai matches the demo contract
+
+Root targeted-only
+
+  GET http://127.0.0.1:4960/ads/decision?session=postman-us-tv&break=8897&duration=12&geo=US&device=tv [200 OK, 283 B, 3 ms]
+  Pass  targeted-only matches the demo contract
+
+Root sgai-assets
+
+  GET http://127.0.0.1:4960/sgai/assets.json?s=postman-assets&b=8897&d=12&geo=US&device=tv [200 OK, 288 B, 4 ms]
+  Pass  sgai-assets matches the demo contract
+
+Root xmltv
+
+  GET http://127.0.0.1:4960/epg.xml?hours=3 [200 OK, 31.16 KB, 5 ms]
+  Pass  xmltv matches the demo contract
+
+----------------------------------------------------------------------
+|                         |            executed |             failed |
+--------------------------+---------------------+---------------------
+|              iterations |                   1 |                  0 |
+--------------------------+---------------------+---------------------
+|                requests |                   6 |                  0 |
+--------------------------+---------------------+---------------------
+|            test-scripts |                   6 |                  0 |
+--------------------------+---------------------+---------------------
+|      prerequest-scripts |                   0 |                  0 |
+--------------------------+---------------------+---------------------
+|              assertions |                   6 |                  0 |
+----------------------------------------------------------------------
+| total run duration: 1748 ms                                        |
+----------------------------------------------------------------------
+| total data received: 33.09 KB (approx)                             |
+----------------------------------------------------------------------
+| average response time: 31 ms [min: 2 ms, max: 170 ms, s.d.: 61 ms] |
+----------------------------------------------------------------------

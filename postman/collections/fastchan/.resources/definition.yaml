@@ -1,0 +1,5 @@
+$kind: collection
+name: Campus FAST local demo
+description: Local smoke checks for the demo feed contract and ad decision.
+variables:
+  base_url: 'http://127.0.0.1:8090'

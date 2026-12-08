@@ -1,0 +1,449 @@
+{
+  "browser": "158.0.8127.108",
+  "case": "sgai-filled",
+  "synthetic_clock_phase": true,
+  "errors": [],
+  "sessions": [
+    "weblq97d8"
+  ],
+  "asset_list_requests": [
+    {
+      "url": "http://127.0.0.1:7866/sgai/assets.json?b=6&d=12&s=weblq97d8&geo=IN&device=mobile&_HLS_primary_id=101fab38-0032-4ccb-8603-01426704b40a",
+      "status": 200,
+      "wall_time": 1796596671.9022796
+    }
+  ],
+  "asset_playlists": [
+    {
+      "url": "http://127.0.0.1:7866/vod/ad/canteen.m3u8?s=weblq97d8&b=6",
+      "status": 200,
+      "wall_time": 1796596671.9061682
+    },
+    {
+      "url": "http://127.0.0.1:7866/vod/ad/fest.m3u8?s=weblq97d8&b=6",
+      "status": 200,
+      "wall_time": 1796596686.2844245
+    }
+  ],
+  "playing_events": [
+    {
+      "event": "seeking",
+      "time": 1796596660.103,
+      "mediaTime": 12.181999,
+      "state": "idle",
+      "fragment": null
+    },
+    {
+      "event": "seeked",
+      "time": 1796596660.158,
+      "mediaTime": 12.181999,
+      "state": "idle",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596660.158,
+      "mediaTime": 12.181999,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7866/media/codecs101/00002.ts"
+    },
+    {
+      "event": "playing",
+      "time": 1796596660.162,
+      "mediaTime": 12.182543,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596664.15,
+      "mediaTime": 16.130141,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7866/media/codecs101/00003.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596668.15,
+      "mediaTime": 20.130684,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7866/media/codecs101/00004.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596672.151,
+      "mediaTime": 24.131058,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7866/media/codecs101/00005.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596676.15,
+      "mediaTime": 28.129081,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7866/media/codecs101/00006.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596680.15,
+      "mediaTime": 32.130068,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7866/media/codecs101/00007.ts"
+    },
+    {
+      "event": "INTERSTITIAL_STARTED",
+      "time": 1796596682.118,
+      "mediaTime": 34.098311,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "INTERSTITIAL_ASSET_STARTED",
+      "time": 1796596682.119,
+      "mediaTime": 34.098311,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "waiting",
+      "time": 1796596682.121,
+      "mediaTime": 0,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "playing",
+      "time": 1796596682.134,
+      "mediaTime": 0.000522,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "pause",
+      "time": 1796596686.275,
+      "mediaTime": 4.090666,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "INTERSTITIAL_ASSET_ENDED",
+      "time": 1796596686.276,
+      "mediaTime": 4.090666,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "INTERSTITIAL_ASSET_STARTED",
+      "time": 1796596686.276,
+      "mediaTime": 0,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "waiting",
+      "time": 1796596686.28,
+      "mediaTime": 0,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "playing",
+      "time": 1796596686.317,
+      "mediaTime": 0.000199,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "pause",
+      "time": 1796596694.438,
+      "mediaTime": 8.08,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "INTERSTITIAL_ASSET_ENDED",
+      "time": 1796596694.439,
+      "mediaTime": 8.08,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "INTERSTITIAL_ENDED",
+      "time": 1796596694.44,
+      "mediaTime": 0,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "waiting",
+      "time": 1796596694.441,
+      "mediaTime": 0,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "seeking",
+      "time": 1796596694.451,
+      "mediaTime": 46.197333,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "seeking",
+      "time": 1796596694.747,
+      "mediaTime": 46.441333,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "seeked",
+      "time": 1796596694.752,
+      "mediaTime": 46.441748,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596694.753,
+      "mediaTime": 46.441772,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7866/media/codecs101/00008.ts"
+    },
+    {
+      "event": "playing",
+      "time": 1796596694.753,
+      "mediaTime": 46.442638,
+      "state": "programme",
+      "fragment": null
+    }
+  ],
+  "beacons": [
+    {
+      "time": 1796596671.899,
+      "session": "weblq97d8",
+      "break": 6,
+      "ad": "canteen",
+      "event": "decision"
+    },
+    {
+      "time": 1796596671.899,
+      "session": "weblq97d8",
+      "break": 6,
+      "ad": "fest",
+      "event": "decision"
+    }
+  ],
+  "network": [
+    {
+      "url": "http://127.0.0.1:7866/",
+      "status": 200,
+      "wall_time": 1796596659.6134102
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596659.742015
+    },
+    {
+      "url": "http://127.0.0.1:7866/channel/live.m3u8",
+      "status": 200,
+      "wall_time": 1796596659.7474458
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/codecs101/00002.ts",
+      "status": 200,
+      "wall_time": 1796596659.8708892
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596659.9501817
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/codecs101/00002.ts",
+      "status": 200,
+      "wall_time": 1796596660.065753
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/codecs101/00003.ts",
+      "status": 200,
+      "wall_time": 1796596660.1116116
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/codecs101/00004.ts",
+      "status": 200,
+      "wall_time": 1796596660.1373968
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596662.6813693
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596663.8913736
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/codecs101/00005.ts",
+      "status": 200,
+      "wall_time": 1796596663.898417
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596665.682468
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596667.891028
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/codecs101/00006.ts",
+      "status": 200,
+      "wall_time": 1796596667.9040356
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/codecs101/00007.ts",
+      "status": 200,
+      "wall_time": 1796596667.911029
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596668.6823995
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596669.8909712
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596671.6798644
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596671.8910763
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/slate/00000.ts",
+      "status": 200,
+      "wall_time": 1796596671.8940833
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/assets.json?b=6&d=12&s=weblq97d8&geo=IN&device=mobile&_HLS_primary_id=101fab38-0032-4ccb-8603-01426704b40a",
+      "status": 200,
+      "wall_time": 1796596671.9022796
+    },
+    {
+      "url": "http://127.0.0.1:7866/vod/ad/canteen.m3u8?s=weblq97d8&b=6",
+      "status": 200,
+      "wall_time": 1796596671.9061682
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/ads/canteen/00000.ts",
+      "status": 200,
+      "wall_time": 1796596671.922429
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596674.682666
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596675.8926616
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596677.6819139
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596679.8905706
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596680.6811357
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596683.6816833
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596683.8895323
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596685.893263
+    },
+    {
+      "url": "http://127.0.0.1:7866/vod/ad/fest.m3u8?s=weblq97d8&b=6",
+      "status": 200,
+      "wall_time": 1796596686.2844245
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/ads/fest/00000.ts",
+      "status": 200,
+      "wall_time": 1796596686.302779
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/ads/fest/00001.ts",
+      "status": 200,
+      "wall_time": 1796596686.3196056
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/slate/00002.ts",
+      "status": 200,
+      "wall_time": 1796596686.490635
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596686.6812854
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596689.6807714
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596689.8888025
+    },
+    {
+      "url": "http://127.0.0.1:7866/status",
+      "status": 200,
+      "wall_time": 1796596692.6810403
+    },
+    {
+      "url": "http://127.0.0.1:7866/sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596693.8908317
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/codecs101/00008.ts",
+      "status": 200,
+      "wall_time": 1796596694.448544
+    },
+    {
+      "url": "http://127.0.0.1:7866/media/codecs101/00009.ts",
+      "status": 200,
+      "wall_time": 1796596694.4609
+    }
+  ],
+  "player_log": "11:38:14 PM #123 codecs101/00008.ts EXT-X-DATERANGE EXT-X-CUE-IN\n11:38:14 PM error bufferSeekOverHole\n11:38:14 PM error aborted\n11:38:14 PM interstitial ended\n11:38:02 PM interstitial started ad-6\n11:38:00 PM #119 codecs101/00007.ts \n11:37:56 PM #118 codecs101/00006.ts \n11:37:52 PM #117 codecs101/00005.ts \n11:37:48 PM #116 codecs101/00004.ts \n11:37:44 PM #115 codecs101/00003.ts \n11:37:40 PM #114 codecs101/00002.ts \n11:37:39 PM load /sgai/live.m3u8?session=weblq97d8&geo=IN&device=mobile\n11:37:39 PM load /channel/live.m3u8\n",
+  "media_time": 46.455036
+}

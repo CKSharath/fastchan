@@ -1,0 +1,9 @@
+{"time": 1796596350.108, "session": "dddf75054218", "break": 407474, "ad": "library", "event": "impression"}
+{"time": 1796596350.489, "session": "qa-record", "break": 407474, "ad": "fest", "event": "impression"}
+{"time": 1796596354.142, "session": "dddf75054218", "break": 407474, "ad": "library", "event": "firstQuartile"}
+{"time": 1796596354.573, "session": "qa-record", "break": 407474, "ad": "fest", "event": "midpoint"}
+{"time": 1796596354.573, "session": "qa-record", "break": 407474, "ad": "fest", "event": "complete"}
+{"time": 1796596358.148, "session": "dddf75054218", "break": 407474, "ad": "library", "event": "midpoint"}
+{"time": 1796596358.149, "session": "dddf75054218", "break": 407474, "ad": "library", "event": "complete"}
+{"time": 1796596358.604, "session": "qa-record", "break": 407474, "ad": "canteen", "event": "impression"}
+{"time": 1796596358.604, "session": "qa-record", "break": 407474, "ad": "canteen", "event": "complete"}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fastchan player</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0f1115; color: #e6e6e6; }
+  header { display: flex; gap: 12px; align-items: center; padding: 10px 14px; background: #181b22; flex-wrap: wrap; }
+  button { font: inherit; padding: 4px 10px; background: #2a2f3a; color: #eee; border: 1px solid #3a4150; border-radius: 4px; cursor: pointer; }
+  button.on { background: #3d6df2; border-color: #3d6df2; }
+  main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 12px; padding: 12px; }
+  video { width: 100%; background: #000; aspect-ratio: 16/9; }
+  pre { background: #181b22; padding: 8px; height: 360px; overflow: auto; font-size: 12px; margin: 0; }
+  .badge { padding: 2px 8px; border-radius: 10px; background: #333; }
+  .ad { background: #e0a020; color: #000; }
+</style>
+</head>
+<body>
+<header>
+  <strong>fastchan</strong>
+  <button data-m="house" class="on">House (SCTE-35)</button>
+  <button data-m="ssai">SSAI</button>
+  <button data-m="sgai">SGAI (interstitials)</button>
+  geo <input id="geo" value="IN" size="3"> device <input id="device" value="mobile" size="7">
+  <span id="state" class="badge">idle</span>
+  <span id="np"></span>
+</header>
+<main>
+  <video id="v" controls muted autoplay playsinline></video>
+  <pre id="log"></pre>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4"></script>
+<script>
+const v = document.getElementById('v'), logEl = document.getElementById('log'), st = document.getElementById('state');
+const log = (m) => { logEl.textContent = new Date().toLocaleTimeString() + ' ' + m + '\n' + logEl.textContent.slice(0, 20000); };
+let hls, mode = 'house';
+function url() {
+  const g = encodeURIComponent(document.getElementById('geo').value), d = encodeURIComponent(document.getElementById('device').value);
+  const sid = 'web' + Math.random().toString(36).slice(2, 8);
+  return { house: '/channel/live.m3u8', ssai: `/ssai/live.m3u8?session=${sid}&geo=${g}&device=${d}`,
+           sgai: `/sgai/live.m3u8?session=${sid}&geo=${g}&device=${d}` }[mode];
+}
+function start() {
+  if (hls) hls.destroy();
+  const u = url(); log('load ' + u);
+  hls = new Hls({ liveSyncDurationCount: 3, enableInterstitialPlayback: true });
+  hls.loadSource(u); hls.attachMedia(v);
+  hls.on(Hls.Events.FRAG_CHANGED, (_, d) => {
+    const tags = (d.frag.tagList || []).map(t => t[0]).filter(t => /CUE|DATERANGE|DISCONTINUITY/.test(t));
+    const ad = /\/ssai\/ad\//.test(d.frag.url);
+    st.textContent = ad ? 'AD' : (tags.some(t => t.startsWith('EXT-X-CUE-OUT')) ? 'break (slate)' : 'programme');
+    st.className = 'badge' + (ad ? ' ad' : '');
+    log(`#${d.frag.sn} ${d.frag.url.split('/').slice(-2).join('/').split('?')[0]} ${tags.join(' ')}`);
+  });
+  if (Hls.Events.INTERSTITIAL_STARTED) {
+    hls.on(Hls.Events.INTERSTITIAL_STARTED, (_, d) => { st.textContent = 'AD (interstitial)'; st.className = 'badge ad'; log('interstitial started ' + (d.event && d.event.identifier)); });
+    hls.on(Hls.Events.INTERSTITIAL_ENDED, () => { st.textContent = 'programme'; st.className = 'badge'; log('interstitial ended'); });
+  }
+  hls.on(Hls.Events.ERROR, (_, d) => log('error ' + d.details + (d.fatal ? ' (fatal)' : '')));
+}
+document.querySelectorAll('button[data-m]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('button[data-m]').forEach(x => x.classList.remove('on')); b.classList.add('on'); mode = b.dataset.m; start();
+});
+async function np() { try { const s = await (await fetch('/status')).json(); document.getElementById('np').textContent = `${s.program}${s.in_break ? ' (break)' : ''}`; } catch (_) {} }
+setInterval(np, 3000); np(); start();
+</script>
+</body>
+</html>

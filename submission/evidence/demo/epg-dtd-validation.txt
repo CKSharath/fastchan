@@ -1,0 +1,4 @@
+PASS: xmllint validated epg.xml against the XMLTV DTD.
+libxml2 2.9.14
+Source https://raw.githubusercontent.com/XMLTV/xmltv/master/xmltv.dtd
+SHA256 A1C88C4B840A6A80F8C5B6E6B850A864A0340148A01E63D6F59326C846F1D5C2

@@ -1,0 +1,94 @@
+{
+  "chrome": "158.0.8127.108",
+  "variant": "conformed",
+  "programme": "lecture",
+  "resumed": true,
+  "events": [
+    {
+      "event": "fragment",
+      "time": 743.5,
+      "mediaTime": 12.12,
+      "uri": "http://127.0.0.1:11577/media/lecture/00014.ts",
+      "sequence": 200,
+      "cc": 31
+    },
+    {
+      "event": "playing",
+      "time": 1182.6000000238419,
+      "mediaTime": 12.122197
+    },
+    {
+      "event": "fragment",
+      "time": 5135,
+      "mediaTime": 16.03292,
+      "uri": "http://127.0.0.1:11577/media/lecture/00015.ts",
+      "sequence": 201,
+      "cc": 31
+    },
+    {
+      "event": "fragment",
+      "time": 9134.100000023842,
+      "mediaTime": 20.033137,
+      "uri": "http://127.0.0.1:11577/media/lecture/00016.ts",
+      "sequence": 202,
+      "cc": 31
+    },
+    {
+      "event": "fragment",
+      "time": 13134.700000047684,
+      "mediaTime": 24.032232,
+      "uri": "http://127.0.0.1:11577/media/lecture/00017.ts",
+      "sequence": 203,
+      "cc": 31
+    },
+    {
+      "event": "fragment",
+      "time": 17134.100000023842,
+      "mediaTime": 28.032636,
+      "uri": "http://127.0.0.1:11577/media/lecture/00018.ts",
+      "sequence": 204,
+      "cc": 31
+    },
+    {
+      "event": "fragment",
+      "time": 21134.600000023842,
+      "mediaTime": 32.032224,
+      "uri": "http://127.0.0.1:11577/media/lecture/00019.ts",
+      "sequence": 205,
+      "cc": 31
+    },
+    {
+      "event": "fragment",
+      "time": 21634.600000023842,
+      "mediaTime": 32.533682,
+      "uri": "http://127.0.0.1:11577/media/slate/00000.ts",
+      "sequence": 206,
+      "cc": 32
+    },
+    {
+      "event": "fragment",
+      "time": 25634.200000047684,
+      "mediaTime": 36.5332,
+      "uri": "http://127.0.0.1:11577/media/slate/00001.ts",
+      "sequence": 207,
+      "cc": 33
+    },
+    {
+      "event": "fragment",
+      "time": 29735.5,
+      "mediaTime": 40.633119,
+      "uri": "http://127.0.0.1:11577/media/slate/00002.ts",
+      "sequence": 208,
+      "cc": 34
+    },
+    {
+      "event": "fragment",
+      "time": 33834.40000009537,
+      "mediaTime": 44.732653,
+      "uri": "http://127.0.0.1:11577/media/lecture/00020.ts",
+      "sequence": 209,
+      "cc": 35
+    }
+  ],
+  "hls_log": "8:37:12 AM #209 lecture/00020.ts EXT-X-DATERANGE EXT-X-CUE-IN\n8:37:08 AM #208 slate/00002.ts EXT-X-CUE-OUT-CONT\n8:37:04 AM #207 slate/00001.ts EXT-X-CUE-OUT-CONT\n8:37:00 AM #206 slate/00000.ts EXT-X-DATERANGE EXT-X-CUE-OUT\n8:36:59 AM #205 lecture/00019.ts \n8:36:55 AM #204 lecture/00018.ts \n8:36:51 AM #203 lecture/00017.ts \n8:36:47 AM #202 lecture/00016.ts \n8:36:43 AM #201 lecture/00015.ts \n8:36:39 AM #200 lecture/00014.ts \n8:36:38 AM load /channel/live.m3u8\n"
+}

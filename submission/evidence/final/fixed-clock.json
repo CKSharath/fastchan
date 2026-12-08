@@ -1,0 +1,76 @@
+{
+  "snapshot_epoch_s": 1767226382.7399998,
+  "sequences": {
+    "house": [
+      201,
+      31,
+      6
+    ],
+    "ssai": [
+      201,
+      31,
+      6
+    ],
+    "sgai": [
+      201,
+      31,
+      6
+    ]
+  },
+  "status": {
+    "channel": "Campus FAST",
+    "now": "2026-01-01T00:13:02.740Z",
+    "program": "lecture",
+    "program_start": "2026-01-01T00:11:42.080Z",
+    "program_end": "2026-01-01T00:14:02.880Z",
+    "in_break": true,
+    "media_sequence_edge": 206,
+    "loop_duration_s": 351.04,
+    "segments_per_loop": 93,
+    "breaks_per_loop": 3,
+    "sessions": 1,
+    "beacons": 0,
+    "requests": 6,
+    "up_s": 0.0,
+    "next": [
+      {
+        "title": "MITx Circuits and Electronics",
+        "start": "2026-01-01T00:11:42.080Z"
+      },
+      {
+        "title": "American University Students Talk About Wikipedia",
+        "start": "2026-01-01T00:14:02.880Z"
+      },
+      {
+        "title": "University of Leeds Baxter Robot Demonstration",
+        "start": "2026-01-01T00:15:28.560Z"
+      },
+      {
+        "title": "MITx Circuits and Electronics",
+        "start": "2026-01-01T00:17:33.120Z"
+      }
+    ]
+  },
+  "house_unchanged_after_restart": true,
+  "ssai_sessions_reset_after_restart": true,
+  "sgai_varies_by_viewer": true,
+  "cue_out_hex": "0xFC302500000000000000FFF01405000000067FEFFFCD0C5CA0FE00107AC0000100000000F763231D",
+  "cue_out": {
+    "command_type": 5,
+    "command": "splice_insert",
+    "pts_adjustment": 0,
+    "crc_ok": true,
+    "splice_event_id": 6,
+    "cancel": false,
+    "out_of_network": true,
+    "splice_immediate": false,
+    "pts_time": 7735106720,
+    "auto_return": true,
+    "break_duration": 12.0,
+    "unique_program_id": 1,
+    "avail_num": 0,
+    "avails_expected": 0,
+    "pts_seconds": 85945.630222,
+    "descriptors": []
+  }
+}

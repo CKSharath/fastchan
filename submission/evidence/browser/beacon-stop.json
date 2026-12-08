@@ -1,0 +1,288 @@
+{
+  "browser": "158.0.8127.108",
+  "case": "beacon-stop",
+  "synthetic_clock_phase": true,
+  "errors": [],
+  "sessions": [
+    "webombvnv"
+  ],
+  "asset_list_requests": [],
+  "asset_playlists": [],
+  "playing_events": [
+    {
+      "event": "seeking",
+      "time": 1796596393.239,
+      "mediaTime": 12.081,
+      "state": "idle",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596393.32,
+      "mediaTime": 12.081,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7843/media/codecs101/00001.ts"
+    },
+    {
+      "event": "seeked",
+      "time": 1796596393.32,
+      "mediaTime": 12.081,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "playing",
+      "time": 1796596393.32,
+      "mediaTime": 12.081406,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596393.383,
+      "mediaTime": 12.103518,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7843/media/codecs101/00002.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596397.384,
+      "mediaTime": 16.103528,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7843/media/codecs101/00003.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596401.384,
+      "mediaTime": 20.104264,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7843/media/codecs101/00004.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596405.384,
+      "mediaTime": 24.103045,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7843/media/codecs101/00005.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596409.385,
+      "mediaTime": 28.105016,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7843/media/codecs101/00006.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596413.383,
+      "mediaTime": 32.103021,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:7843/media/codecs101/00007.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796596415.384,
+      "mediaTime": 34.104109,
+      "state": "AD",
+      "fragment": "http://127.0.0.1:7843/ssai/ad/fest/00000.ts?s=webombvnv&b=6&i=0&n=2"
+    },
+    {
+      "event": "pause",
+      "time": 1796596415.389,
+      "mediaTime": 34.109712,
+      "state": "AD",
+      "fragment": null
+    }
+  ],
+  "beacons": [
+    {
+      "time": 1796596405.181,
+      "session": "webombvnv",
+      "break": 6,
+      "ad": "fest",
+      "event": "impression"
+    },
+    {
+      "time": 1796596409.181,
+      "session": "webombvnv",
+      "break": 6,
+      "ad": "fest",
+      "event": "midpoint"
+    },
+    {
+      "time": 1796596409.181,
+      "session": "webombvnv",
+      "break": 6,
+      "ad": "fest",
+      "event": "complete"
+    },
+    {
+      "time": 1796596413.184,
+      "session": "webombvnv",
+      "break": 6,
+      "ad": "canteen",
+      "event": "impression"
+    },
+    {
+      "time": 1796596413.184,
+      "session": "webombvnv",
+      "break": 6,
+      "ad": "canteen",
+      "event": "complete"
+    }
+  ],
+  "network": [
+    {
+      "url": "http://127.0.0.1:7843/",
+      "status": 200,
+      "wall_time": 1796596393.0376992
+    },
+    {
+      "url": "http://127.0.0.1:7843/status",
+      "status": 200,
+      "wall_time": 1796596393.113692
+    },
+    {
+      "url": "http://127.0.0.1:7843/channel/live.m3u8",
+      "status": 200,
+      "wall_time": 1796596393.1194878
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/live.m3u8?session=webombvnv&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596393.1874971
+    },
+    {
+      "url": "http://127.0.0.1:7843/media/codecs101/00001.ts",
+      "status": 200,
+      "wall_time": 1796596393.2007234
+    },
+    {
+      "url": "http://127.0.0.1:7843/media/codecs101/00002.ts",
+      "status": 200,
+      "wall_time": 1796596393.246363
+    },
+    {
+      "url": "http://127.0.0.1:7843/media/codecs101/00003.ts",
+      "status": 200,
+      "wall_time": 1796596393.2588067
+    },
+    {
+      "url": "http://127.0.0.1:7843/media/codecs101/00004.ts",
+      "status": 200,
+      "wall_time": 1796596393.272892
+    },
+    {
+      "url": "http://127.0.0.1:7843/status",
+      "status": 200,
+      "wall_time": 1796596396.0966694
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/live.m3u8?session=webombvnv&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596397.1794267
+    },
+    {
+      "url": "http://127.0.0.1:7843/media/codecs101/00005.ts",
+      "status": 200,
+      "wall_time": 1796596397.1861362
+    },
+    {
+      "url": "http://127.0.0.1:7843/status",
+      "status": 200,
+      "wall_time": 1796596399.0960119
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/live.m3u8?session=webombvnv&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596401.1826131
+    },
+    {
+      "url": "http://127.0.0.1:7843/media/codecs101/00006.ts",
+      "status": 200,
+      "wall_time": 1796596401.188613
+    },
+    {
+      "url": "http://127.0.0.1:7843/media/codecs101/00007.ts",
+      "status": 200,
+      "wall_time": 1796596401.1956148
+    },
+    {
+      "url": "http://127.0.0.1:7843/status",
+      "status": 200,
+      "wall_time": 1796596402.0959823
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/live.m3u8?session=webombvnv&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596403.180149
+    },
+    {
+      "url": "http://127.0.0.1:7843/status",
+      "status": 200,
+      "wall_time": 1796596405.0974362
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/live.m3u8?session=webombvnv&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596405.179988
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/ad/fest/00000.ts?s=webombvnv&b=6&i=0&n=2",
+      "status": 200,
+      "wall_time": 1796596405.1850026
+    },
+    {
+      "url": "http://127.0.0.1:7843/status",
+      "status": 200,
+      "wall_time": 1796596408.094828
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/live.m3u8?session=webombvnv&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596409.1804986
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/ad/fest/00001.ts?s=webombvnv&b=6&i=1&n=2",
+      "status": 200,
+      "wall_time": 1796596409.18632
+    },
+    {
+      "url": "http://127.0.0.1:7843/status",
+      "status": 200,
+      "wall_time": 1796596411.095409
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/live.m3u8?session=webombvnv&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596413.1827276
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/ad/canteen/00000.ts?s=webombvnv&b=6&i=0&n=1",
+      "status": 200,
+      "wall_time": 1796596413.1881866
+    },
+    {
+      "url": "http://127.0.0.1:7843/status",
+      "status": 200,
+      "wall_time": 1796596414.095629
+    },
+    {
+      "url": "http://127.0.0.1:7843/status",
+      "status": 200,
+      "wall_time": 1796596417.0957189
+    },
+    {
+      "url": "http://127.0.0.1:7843/ssai/live.m3u8?session=webombvnv&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796596417.1793845
+    },
+    {
+      "url": "http://127.0.0.1:7843/media/codecs101/00008.ts",
+      "status": 200,
+      "wall_time": 1796596417.1853619
+    }
+  ],
+  "player_log": "11:33:35 PM #120 fest/00000.ts EXT-X-DATERANGE EXT-X-CUE-OUT\n11:33:33 PM #119 codecs101/00007.ts \n11:33:29 PM #118 codecs101/00006.ts \n11:33:25 PM #117 codecs101/00005.ts \n11:33:21 PM #116 codecs101/00004.ts \n11:33:17 PM #115 codecs101/00003.ts \n11:33:13 PM #114 codecs101/00002.ts \n11:33:13 PM #113 codecs101/00001.ts \n11:33:13 PM load /ssai/live.m3u8?session=webombvnv&geo=IN&device=mobile\n11:33:13 PM load /channel/live.m3u8\n",
+  "media_time": 34.109712
+}

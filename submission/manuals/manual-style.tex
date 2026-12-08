@@ -1,0 +1,59 @@
+\usepackage[a4paper,top=23mm,bottom=23mm,left=22mm,right=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor,booktabs,tabularx,longtable,array,amsmath}
+\usepackage{fancyhdr,fvextra,xurl,needspace}
+\usepackage[colorlinks,linkcolor=midnight,urlcolor=tealink,bookmarksopen]{hyperref}
+\definecolor{midnight}{HTML}{18304C}
+\definecolor{tealink}{HTML}{006458}
+\definecolor{muted}{HTML}{465A6F}
+\definecolor{ruleblue}{HTML}{BCCCDA}
+\definecolor{wash}{HTML}{EAF2F6}
+\color{midnight}
+\urlstyle{tt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries Campus FAST}
+\fancyhead[R]{\small\color{muted}\GuideName}
+\fancyfoot[L]{\small\color{muted}Mentor review \enspace / \enspace \texttt{f6f1ba1}}
+\fancyfoot[R]{\small\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\repo}[1]{\href{https://gitlab.com/shashank9927/campus-fast/-/blob/f6f1ba1/#1}{\nolinkurl{#1}}}
+\newcommand{\evidence}[1]{\href{https://gitlab.com/shashank9927/campus-fast/-/blob/f6f1ba1/submission/evidence/#1}{\nolinkurl{#1}}}
+\newcommand{\reporoot}{\href{https://gitlab.com/shashank9927/campus-fast/-/tree/f6f1ba1}{Repository at \texttt{f6f1ba1}}}
+\DefineVerbatimEnvironment{commands}{Verbatim}{fontsize=\small,breaklines=true,breakanywhere=true,frame=leftline,framesep=7pt,rulecolor=\color{ruleblue},xleftmargin=4pt}
+\newcommand{\guidecover}[4]{%
+  \hypersetup{pdftitle={Campus FAST - \GuideName},pdfsubject={#3},pdfauthor={Campus FAST project documentation}}%
+  \thispagestyle{fancy}
+  {\large\bfseries\color{tealink} Campus FAST Channel}\par
+  \vspace{9mm}
+  {\Huge\bfseries #1\par}
+  \vspace{2mm}
+  {\large\color{muted}#2\par}
+  \vspace{4mm}
+  {\color{ruleblue}\hrule height 0.8pt}
+  \vspace{3mm}
+  #4\par
+  \reporoot
+  \vspace{3mm}
+  \tableofcontents
+  \clearpage
+}
+\newcommand{\tip}[2]{\par\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{#1}\quad #2}}\par}
+\newcommand{\flowbox}[3]{\colorbox{wash}{\parbox[c][18mm][c]{#1}{\centering\small\textbf{#2}\par\vspace{-2pt}\footnotesize #3}}}
+\newcommand{\flowarrow}{\enspace\(\longrightarrow\)\enspace}
+\newcommand{\q}[2]{\par\smallskip\textbf{#1}\par\nopagebreak #2\par}
+\newcommand{\fileentry}[4]{\par\smallskip
+  {\setlength{\parskip}{3pt}\noindent\textbf{\repo{#1}}\par\nopagebreak
+  \small #2\par\nopagebreak\textbf{Input and output}\enspace #3\par\nopagebreak\textbf{In the flow}\enspace #4\par}}

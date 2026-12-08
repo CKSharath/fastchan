@@ -1,0 +1,6 @@
+fastchan 0.1.0; ffmpeg: C:\Users\shash\AppData\Local\Temp\codex-fastchan-verify-c13fdb09d6074929ac2869d95399c2ab\ffmpeg-9.1-essentials_build\bin\ffmpeg.EXE; ffprobe: C:\Users\shash\AppData\Local\Temp\codex-fastchan-verify-c13fdb09d6074929ac2869d95399c2ab\ffmpeg-9.1-essentials_build\bin\ffprobe.EXE
+{"catalog": "C:\\Users\\shash\\AppData\\Local\\Temp\\tmp.MUOrclzPlL\\ch\\.fastchan\\catalog.json", "seconds": 6.4, "loop_duration_s": 164.24, "segments_per_loop": 41, "breaks_per_loop": 3, "target_duration": 4}
+channel {'ok': True, 'segments': 18, 'discontinuities': 7, 'cue_out': 1, 'cue_in': 1, 'interstitials': 0, 'ad_segments': 0}
+ssai {'ok': True, 'segments': 18, 'discontinuities': 7, 'cue_out': 1, 'cue_in': 1, 'interstitials': 0, 'ad_segments': 3}
+sgai {'ok': True, 'segments': 18, 'discontinuities': 7, 'cue_out': 1, 'cue_in': 1, 'interstitials': 1, 'ad_segments': 0}
+PASS: house, SSAI and SGAI playlists valid; ads stitched; SCTE-35 cues present; 30 s recording OK

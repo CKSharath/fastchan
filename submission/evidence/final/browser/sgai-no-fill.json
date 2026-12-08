@@ -1,0 +1,349 @@
+{
+  "browser": "158.0.8127.108",
+  "case": "sgai-no-fill",
+  "synthetic_clock_phase": true,
+  "errors": [],
+  "sessions": [
+    "webxn5te2"
+  ],
+  "asset_list_requests": [
+    {
+      "url": "http://127.0.0.1:14444/sgai/assets.json?b=6&d=12&s=webxn5te2&geo=IN&device=mobile&_HLS_primary_id=ad71bcc2-bf9e-4f8f-b015-0222c00f3ce6",
+      "status": 200,
+      "wall_time": 1796718474.6512191
+    }
+  ],
+  "asset_playlists": [],
+  "playing_events": [
+    {
+      "event": "seeking",
+      "time": 1796718462.202,
+      "mediaTime": 12.08,
+      "state": "idle",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718462.217,
+      "mediaTime": 12.08,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:14444/media/lecture/00014.ts"
+    },
+    {
+      "event": "seeked",
+      "time": 1796718462.217,
+      "mediaTime": 12.08,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "playing",
+      "time": 1796718462.224,
+      "mediaTime": 12.080744,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718466.256,
+      "mediaTime": 16.072374,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:14444/media/lecture/00015.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718470.257,
+      "mediaTime": 20.073051,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:14444/media/lecture/00016.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718474.258,
+      "mediaTime": 24.07407,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:14444/media/lecture/00017.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718478.257,
+      "mediaTime": 28.073723,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:14444/media/lecture/00018.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718482.257,
+      "mediaTime": 32.073413,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:14444/media/lecture/00019.ts"
+    },
+    {
+      "event": "INTERSTITIAL_STARTED",
+      "time": 1796718482.682,
+      "mediaTime": 32.498791,
+      "state": "AD (interstitial)",
+      "fragment": null
+    },
+    {
+      "event": "INTERSTITIAL_ENDED",
+      "time": 1796718482.682,
+      "mediaTime": 32.498791,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718482.756,
+      "mediaTime": 32.572053,
+      "state": "break (slate)",
+      "fragment": "http://127.0.0.1:14444/media/slate/00000.ts"
+    },
+    {
+      "event": "waiting",
+      "time": 1796718486.644,
+      "mediaTime": 36.460051,
+      "state": "break (slate)",
+      "fragment": null
+    },
+    {
+      "event": "seeking",
+      "time": 1796718486.656,
+      "mediaTime": 36.686665,
+      "state": "break (slate)",
+      "fragment": null
+    },
+    {
+      "event": "waiting",
+      "time": 1796718486.656,
+      "mediaTime": 36.686665,
+      "state": "break (slate)",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718486.658,
+      "mediaTime": 36.686873,
+      "state": "break (slate)",
+      "fragment": "http://127.0.0.1:14444/media/slate/00001.ts"
+    },
+    {
+      "event": "seeked",
+      "time": 1796718486.658,
+      "mediaTime": 36.687009,
+      "state": "break (slate)",
+      "fragment": null
+    },
+    {
+      "event": "playing",
+      "time": 1796718486.658,
+      "mediaTime": 36.687046,
+      "state": "break (slate)",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718490.638,
+      "mediaTime": 40.626022,
+      "state": "break (slate)",
+      "fragment": "http://127.0.0.1:14444/media/slate/00002.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718494.737,
+      "mediaTime": 44.725701,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:14444/media/lecture/00020.ts"
+    }
+  ],
+  "beacons": [],
+  "network": [
+    {
+      "url": "http://127.0.0.1:14444/",
+      "status": 200,
+      "wall_time": 1796718462.0215597
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718462.0850236
+    },
+    {
+      "url": "http://127.0.0.1:14444/channel/live.m3u8",
+      "status": 200,
+      "wall_time": 1796718462.093537
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718462.1595562
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/lecture/00014.ts",
+      "status": 200,
+      "wall_time": 1796718462.1714134
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/lecture/00015.ts",
+      "status": 200,
+      "wall_time": 1796718462.209411
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/lecture/00016.ts",
+      "status": 200,
+      "wall_time": 1796718462.2227046
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718465.073831
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718466.1583838
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/lecture/00017.ts",
+      "status": 200,
+      "wall_time": 1796718466.1634305
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718468.073866
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718470.1571712
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/lecture/00018.ts",
+      "status": 200,
+      "wall_time": 1796718470.163632
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/lecture/00019.ts",
+      "status": 200,
+      "wall_time": 1796718470.1716318
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718470.6374507
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718471.0730515
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718472.6347945
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718474.075421
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718474.638481
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/slate/00000.ts",
+      "status": 200,
+      "wall_time": 1796718474.6431084
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/assets.json?b=6&d=12&s=webxn5te2&geo=IN&device=mobile&_HLS_primary_id=ad71bcc2-bf9e-4f8f-b015-0222c00f3ce6",
+      "status": 200,
+      "wall_time": 1796718474.6512191
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718477.075056
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718478.6349297
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718480.0735078
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718482.6353168
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718483.0733485
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718486.0766902
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718486.6383429
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/slate/00001.ts",
+      "status": 200,
+      "wall_time": 1796718486.6436393
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/slate/00002.ts",
+      "status": 200,
+      "wall_time": 1796718486.6498485
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/lecture/00020.ts",
+      "status": 200,
+      "wall_time": 1796718486.6582885
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718489.0729976
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718490.1570275
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/lecture/00021.ts",
+      "status": 200,
+      "wall_time": 1796718490.1635826
+    },
+    {
+      "url": "http://127.0.0.1:14444/status",
+      "status": 200,
+      "wall_time": 1796718492.072872
+    },
+    {
+      "url": "http://127.0.0.1:14444/sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718494.156176
+    },
+    {
+      "url": "http://127.0.0.1:14444/media/lecture/00022.ts",
+      "status": 200,
+      "wall_time": 1796718494.161643
+    }
+  ],
+  "player_log": "9:28:14 AM #209 lecture/00020.ts EXT-X-DATERANGE EXT-X-CUE-IN\n9:28:10 AM #208 slate/00002.ts EXT-X-CUE-OUT-CONT\n9:28:06 AM #207 slate/00001.ts EXT-X-CUE-OUT-CONT\n9:28:06 AM error bufferSeekOverHole\n9:28:06 AM error bufferStalledError\n9:28:02 AM #206 slate/00000.ts EXT-X-DATERANGE EXT-X-DATERANGE EXT-X-CUE-OUT\n9:28:02 AM interstitial ended\n9:28:02 AM interstitial started ad-6\n9:28:02 AM #205 lecture/00019.ts \n9:27:58 AM #204 lecture/00018.ts \n9:27:54 AM #203 lecture/00017.ts \n9:27:50 AM #202 lecture/00016.ts \n9:27:46 AM #201 lecture/00015.ts \n9:27:42 AM #200 lecture/00014.ts \n9:27:42 AM load /sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile\n9:27:42 AM load /channel/live.m3u8\n",
+  "media_time": 44.742764
+}

@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\GuideName}{File-by-File Guide and Mentor Q\&A}
+\input{manual-style.tex}
+\begin{document}
+\guidecover{File-by-File Guide\\and Mentor Q\&A}{Trace commands, functions and submitted evidence}{Source reference, tracked files and mentor questions}{Read the implementation entries in the order a request reaches them. Use the evidence index to open a saved file by its exact path. Paths are relative to the project root and links point to the documented Git revision. The index covers the 214 files tracked at that revision, including 151 evidence files and ten input MP4s.}
+
+\section{Trace the main call chains}
+\begin{tabularx}{\linewidth}{P{31mm}Y}
+\toprule
+\textbf{Starting point} & \textbf{What runs next}\\
+\midrule
+Prepare & \code{__main__.py} or console script \(\to\) \code{cli.main()} \(\to\) \code{cmd_prepare()} \(\to\) \code{config.load()} and \code{media.prepare()} \(\to\) FFmpeg and FFprobe \(\to\) catalogue \(\to\) \code{timeline.build()} for the JSON summary.\\
+Serve & \code{cmd_serve()} \(\to\) \code{_ctx()} \(\to\) config, catalogue, \code{timeline.build()} \(\to\) \code{server.App} \(\to\) threaded HTTP handler.\\
+Live manifest & The handler calls \code{hls.house()}, \code{hls.ssai()} or \code{hls.sgai()} \(\to\) \code{Timeline.window()} and \code{seg_at()} \(\to\) playlist headers, cue tags and media URLs.\\
+SSAI break & \code{hls.ssai()} \(\to\) \code{AdServer.session()}, \code{decide()}, \code{pod_segments()} \(\to\) ad URLs \(\to\) successful ad GET \(\to\) \code{quartile_event()} and \code{beacon()}.\\
+SGAI break & \code{hls.sgai()} \(\to\) interstitial range \(\to\) hls.js requests \code{/sgai/assets.json} \(\to\) \code{AdServer.decide()} \(\to\) ad VOD manifest and shared media.\\
+EPG & HTTP \code{/epg.xml} or \code{cmd_epg()} \(\to\) \code{epg.xmltv()} or \code{listings()} \(\to\) \code{Timeline.program_at()} and programme metadata.\\
+Monitor & \code{cmd_monitor()} \(\to\) \code{monitor.monitor()} \(\to\) HTTP \code{fetch()}, \code{parse()}, segment fetches and continuity checks \(\to\) JSON and process exit code.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Data created at runtime}
+\begin{tabularx}{\linewidth}{P{50mm}Y}
+\toprule
+\textbf{Generated path or object} & \textbf{How it moves through the project}\\
+\midrule
+\code{work_dir/catalog.json} & Produced during \code{prepare}. Read at process startup by \code{serve} and \code{epg}. Contains programme cut indices, ad and slate lengths and per-asset segment rows.\\
+\code{work_dir/media/...} & FFmpeg TS fragments and one segment CSV per prepared asset. The CSV helps explain local timing. HTTP serves the TS bytes via shared or SSAI URLs.\\
+\code{work_dir/beacons.jsonl} & Appended origin event records. Live evidence collection writes one directly into its chosen output directory.\\
+\code{Timeline}, \code{Session} & Timeline offsets and counters are rebuilt from preparation data. \code{Session} targeting, ad choices and recent selections are local process memory.\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section{Python and browser implementation}
+\fileentry{fastchan/__init__.py}{Package metadata.}{Import exposes \code{__version__ = "0.1.0"}.}{Used by the CLI version option.}
+\fileentry{fastchan/__main__.py}{Module launcher.}{Forwards Python's command-line arguments to \code{cli.main()} and passes the result to \code{sys.exit()}.}{Provides the entry point when you type \code{python -m fastchan}.}
+\fileentry{fastchan/cli.py}{Command parser and orchestration.}{Consumes command flags, config paths, URLs and capture lengths. Emits JSON for setup, monitor, record, doctor and cue commands, EPG text/XML, or a running origin.}{\code{main()} dispatches handlers. \code{cmd_init()} writes the template and optionally invokes \code{make_demo()}. \code{_ctx()} loads config and catalogue and builds the timeline for \code{serve} and \code{epg}. \code{cmd_record()} invokes FFmpeg with stream copy and probes the duration. \code{cmd_scte35()} bridges CLI encode/decode to the bit codec. \code{cmd_doctor()} locates executables.}
+\fileentry{fastchan/config.py}{Typed access to channel settings and defaults.}{\code{load()} reads TOML, deep-merges dictionaries and raises on validation errors. The resulting \code{Channel} wraps data plus the config folder.}{\code{validate()} checks duplicate IDs, required programme fields, legal segment length, break types and multiples, and the order list. \code{Channel.file()} resolves source paths, \code{work} resolves generated content, \code{epoch} converts the UTC anchor, and \code{program()} looks up metadata. \code{EXAMPLE} is used by \code{init}.}
+\fileentry{fastchan/media.py}{Media generation, break detection and preparation.}{Consumes source assets and config. Writes conformed MPEG-TS, segment CSVs and \code{catalog.json}.}{\code{_ff()} runs FFmpeg, \code{duration()} calls FFprobe, and \code{make_demo()} synthesizes fixtures. \code{detect_breaks()} intersects FFmpeg black and silence intervals. \code{conform()} forces frame-aligned splits and reads measured timings. \code{prepare()} converts requested cuts to segment indices and verifies fixed-length ad/slate slots. \code{load_catalog()} reads the preparation result.}
+\fileentry{fastchan/timeline.py}{The wall-clock playout model.}{\code{build()} expands the ordered catalogue, inserting break slots and initializing start offsets, programme intervals and discontinuity prefixes. Returns \code{Timeline} containing \code{Seg} records.}{\code{seg_at()} maps a global sequence to local metadata and absolute start, \code{break_id()} numbers breaks across loops, and \code{disc_before()} counts prior boundaries. \code{live_edge()} and \code{window()} choose completed segments. \code{program_at()} supplies now-playing and guide intervals.}
+
+\clearpage
+\subsection{Signalling and origin}
+\fileentry{fastchan/hls.py}{Formats live media playlists and per-ad VOD manifests.}{Input is a timeline, current UTC time and window size, plus viewer parameters for personalized feeds. Output is HLS text.}{\code{_header()} establishes version, target and numbering. \code{iso()} writes PDT and \code{pts90k()} converts to 90 kHz wrapped ticks. \code{_cue_tags()} emits cue-out, continuation, cue-in and SCTE-35 ranges. \code{house()} uses slate, \code{ssai()} expands a pod, \code{sgai()} adds interstitials, and \code{vod_playlist()} ends a standalone ad with \code{ENDLIST}.}
+\fileentry{fastchan/scte35.py}{SCTE-35 section encoder and parser.}{Accepts field values for encoding and bytes, hex or base64 for decoding. Returns section bytes or \code{SpliceInfo} with command, fields, descriptors and \code{crc_ok}.}{\code{BitWriter.put()} and \code{BitReader.get()} work most-significant bit first. \code{_section()} adds the header and CRC-32/MPEG-2. \code{splice_insert()} drives live cues. \code{time_signal()} supports the time-signal command. \code{decode()} reads gate flags and defined fields, checks the transmitted CRC, and presents descriptors. \code{to_hex()} and \code{to_b64()} format sections.}
+\fileentry{fastchan/ads.py}{Session state, pod selection and beacon persistence.}{Consumes viewer geo/device/session, break ID, length and ad catalogue. Produces a pod, a list of ad/slate fragments or JSONL beacon records.}{\code{session()} allocates immutable targeting values for a session, \code{eligible()} filters criteria and recent selections, and \code{decide()} checks or fills the decision cache under one lock. \code{pod_segments()} pads with slate. \code{quartile_event()} maps fetch index to an event. \code{beacon()} suppresses recent duplicates.}
+\fileentry{fastchan/server.py}{Threaded HTTP origin and application state.}{\code{App} holds configuration, catalogue, timeline, injected/default clock, request count and ad server. The handler emits HTML, HLS, video bytes, JSON or XML.}{\code{serve()} creates the HTTP server. \code{make_handler()} wires paths to HLS, ads and XMLTV. \code{_send()} sets type, CORS and cache policy, with body omitted for HEAD. \code{_file()} checks the resolved media root and sends file bytes. \code{do_GET()} redirects sessionless SSAI, routes media and records delivery events after successful ad GETs. \code{/status} uses the airing slot for break state.}
+\fileentry{fastchan/player.html}{Single-page demo player.}{Consumes a same-origin feed, geo/device fields, status JSON and pinned hls.js 1.7.4. Displays the current video, status and playback log.}{\code{url()} selects a route and creates a viewer ID. \code{start()} destroys the previous hls.js instance and attaches the new one. Fragment and interstitial events update the badge and log. \code{np()} polls the origin every three seconds.}
+
+\clearpage
+\subsection{EPG and monitor}
+\fileentry{fastchan/epg.py}{XMLTV guide from the playout clock.}{Consumes a channel, timeline, start timestamp and requested hours. Returns listing dictionaries or an XML document.}{\code{listings()} advances through the programmes using \code{program_at()}. \code{_xt()} formats UTC timestamps. \code{xmltv()} serializes channel and programmes with XML-safe text and attributes.}
+\fileentry{fastchan/monitor.py}{Poll-based validation of a live HLS endpoint.}{Consumes a URL, duration and segment-fetch flag. Returns report fields, counts and errors.}{\code{fetch()} resolves redirects, \code{parse()} maps tags to a \code{Playlist}, and \code{monitor()} compares sequential polls, checks timing and stable segment paths, tracks distinct interstitial IDs and checks the MPEG-TS sync byte when fetching. The CLI converts success to exit 0 and failure to exit 3.}
+
+\section{Configuration, packaging and local workflow}
+\fileentry{campus-team/channel.toml}{Final main channel.}{References the three real clips and the synthetic promos/slate. Sets the epoch, segment target, window, break positions, cap and order.}{Produces \code{.fastchan-team/} and the \code{campus-fast} schedule and XMLTV ID. Use port 8090 for the documented launch.}
+\fileentry{campus-team/channel-2.toml}{Final After Class channel.}{Uses the same library and timing settings, different order and a distinct channel ID.}{Produces \code{.fastchan-team-2/} and the \code{campus-fast-after-class} schedule and ID. Use port 8091.}
+\fileentry{campus-team/channel-demo.toml}{Synthetic fallback main channel.}{References \code{mychannel/assets/} and explicit demo cut positions.}{Uses \code{.fastchan-demo/} and ID \code{campus-fast-demo}. Relates to the earlier demo evidence.}
+\fileentry{campus-team/channel-demo-2.toml}{Synthetic fallback After Class channel.}{References the same synthetic demo inputs but puts Robot Lab first.}{Uses \code{.fastchan-demo-2/} and ID \code{campus-fast-after-class-demo}. Relates to the earlier second demo.}
+\fileentry{mychannel/channel.toml}{Generated starter example.}{References local synthetic programmes, ads and slate, and mixes automatic and explicit break rules.}{Gives the original sample schedule and default \code{.fastchan/} preparation location. Distinct from the two final configs.}
+
+\clearpage
+\fileentry{pyproject.toml}{Python packaging and requirements.}{Setuptools reads the project, Python 3.11 minimum, optional pytest extra, version and package data.}{Installs \code{fastchan} as \code{fastchan.cli:main} and includes \code{player.html}. Runtime Python dependency list is empty.}
+\fileentry{Makefile}{Linux/WSL workflow shortcuts.}{Takes a venv location and invokes pip, pytest, Bash or CLI commands.}{\code{install}, \code{test}, \code{selftest}, \code{demo} and \code{clean} wrap local tasks. \code{demo} starts a synthetic proof.}
+\fileentry{.gitignore}{Repository-level ignores.}{Git matches local virtualenv, packaging, Python cache and generated demo directory paths.}{These generated files stay outside the source snapshot.}
+\fileentry{campus-team/.gitignore}{Campus work-directory ignore.}{Git matches generated \code{.fastchan-*} folders under the campus project.}{Local catalogues, segments and ad logs stay outside the source snapshot.}
+\fileentry{mychannel/.gitignore}{Starter example ignores.}{Git matches the starter output and \code{assets/} when considering untracked files.}{Committed synthetic media remain tracked. The ignore applies to new files.}
+
+\section{Verification scripts and tests}
+\fileentry{scripts/check_channel.py}{Collect final-style evidence for one config.}{Takes \code{--config}, \code{--out} and \code{--seconds}. Writes preparation output, catalogue, representative probes, manifests, guide, monitors, beacons and a recording.}{\code{origin()} owns a temporary HTTP server. \code{phased_origin()} sets the effective clock near a break. \code{check_clock()} tests restart, sequence and cues. \code{check_media()} checks shared delivery profiles, \code{check_guide()} compares XMLTV to the schedule, and \code{live_checks()} runs monitors and recording concurrently. DTD validation is a separate command.}
+\fileentry{scripts/selftest.sh}{Bash starter smoke test.}{Needs Python, installed CLI, FFmpeg and FFprobe. Creates a temp synthetic channel, three monitor results and a capture, then prints PASS or failure.}{Waits for the origin, monitors all feeds, asserts ads and interstitials are observed and checks recording duration. Its trap cleans its own processes and work directory.}
+\fileentry{tests/test_integration.py}{End-to-end pytest case.}{Generates 24-second synthetic programmes in a temporary directory, prepares slots and starts a loopback origin. Assertions are the result.}{Runs three 45-second monitors in parallel, records 30 seconds, and checks cues, ad TS, interstitials and impression events. Skips if FFmpeg is unavailable.}
+
+\clearpage
+\fileentry{tests/test_units.py}{Focused protocol and regression assertions.}{Uses public cue bytes, generated cues, temporary configs, a small fake catalogue, clock control and local HTTP requests. Emits pytest outcomes.}{\code{world()} supplies test data for timeline, windows, HLS ranges and ads. Cases cover the CRC and three public sections, timing errors, XML escaping, active break status, successful-GET beacons, ad determinism, atomic cap expiry and numbering across feeds.}
+\fileentry{scripts/browser_checks.py}{Chrome hls.js playback and beacon scenarios.}{Reads a prepared config, optional local hls.js script and output path; writes browser JSON/logs and SGAI recordings.}{\code{record_case()} uses a phased origin and Playwright, tracks network and playback, compares logged ad fragments to delivery events and exercises play, stop, seek, reload, filled and empty-list SGAI.}
+\fileentry{scripts/splice_experiment.py}{Conformed versus mixed-profile splice comparison.}{Takes a channel, prepared catalogue, browser and optional VLC executable. Writes matched browser and optional headless VLC traces.}{\code{build_variant()} regenerates the MITx asset at a different profile and keeps the timeline boundaries. \code{play()} observes the browser transition through the same break. \code{play_vlc()} saves VLC playback activity. The separate LibVLC sampled counters are saved artifacts.}
+\fileentry{scripts/break_experiment.py}{Score detectors against visual labels.}{Takes a config, labels JSON, detector conditions and an output path. Emits raw detections and scores as JSON/CSV.}{\code{main()} runs default and tuned FFmpeg analysis and the PySceneDetect baseline. \code{score()} matches within tolerance with one use per label and records the counts, precision and recall.}
+\fileentry{scripts/cache_experiment.py}{Nginx and simulated HLS consumers.}{Takes a prepared channel, Nginx executable and workload options. Emits access logs for each feed and grouped counts.}{\code{proxy()} makes a clean temporary cache, \code{viewer()} polls and fetches each new fragment and SGAI asset data, and \code{summarize()} counts requests, origin activity and hits.}
+\fileentry{scripts/latency_experiment.py}{Repeated browser startup and live latency trials.}{Takes a config, browser setup and an output path. Emits per-trial CSV and aggregated JSON for segment and window lengths.}{\code{main()} rebuilds media by segment length and runs the window cases. \code{measure()} records request, playing and presented-frame timing with the PDT mapping.}
+
+\clearpage
+\section{Postman collection and request files}
+\fileentry{postman/collections/fastchan/.resources/definition.yaml}{Local collection metadata.}{Provides the collection name and \code{base_url} variable, default \code{http://127.0.0.1:8090}.}{Used by all six request YAMLs and the smoke run.}
+\fileentry{postman/collections/fastchan/house.request.yaml}{House HTTP contract.}{GETs the main House URL and receives a live media playlist.}{Checks HTTP 200, M3U8 header, discontinuity sequence and playlist cache header.}
+\fileentry{postman/collections/fastchan/ssai.request.yaml}{Personalized SSAI contract.}{GETs an explicit \texttt{IN}/mobile session and receives a live media playlist.}{Checks HTTP 200, M3U8, PDT and cache header without relying on a break occurring during the request.}
+\fileentry{postman/collections/fastchan/sgai.request.yaml}{SGAI primary contract.}{GETs an explicit interstitial session and receives a media playlist.}{Checks HTTP 200, HLS version 7 and playlist cache header.}
+\fileentry{postman/collections/fastchan/sgai-assets.request.yaml}{Personalized SGAI asset-list contract.}{GETs a 12-second break for \texttt{US}/TV. Receives the asset list.}{Asserts one Library VOD URI with duration 12.}
+\fileentry{postman/collections/fastchan/targeted-only.request.yaml}{Ad-decision contract.}{GETs a 12-second decision for \texttt{US}/TV. Receives a pod and duration list.}{Asserts only Library is eligible for that test session.}
+\fileentry{postman/collections/fastchan/xmltv.request.yaml}{XMLTV HTTP contract.}{GETs a three-hour guide. Receives XML.}{Checks HTTP 200, XML type and presence of programme elements. Structural DTD checks are documented separately.}
+
+\clearpage
+\section{Assignment, design and submission files}
+\fileentry{README.md}{Starter overview.}{Explains tools, demo commands, endpoints, configuration and navigation.}{Use the submission README for the final dual-channel setup.}
+\fileentry{AGENTS.md}{Starter engineering notes.}{Records original workflow and invariants, including the wall-clock model and break-slot discontinuities.}{Its expected starter test count predates the 19-test submission. Use the current tests and saved run for the mentor review.}
+\fileentry{docs/ASSIGNMENT.md}{Mentor specification.}{Lists the Part A scan, milestones M1--M7, experiment questions, stretch options and grading.}{Use it to map results to requirements.}
+\fileentry{docs/DESIGN.md}{Design narrative.}{Describes media conformance, clock and HLS model, cues and ad architecture.}{Read alongside the timeline and playlist code. Use final evidence for observed results.}
+\fileentry{docs/INTERFACE.md}{CLI, TOML, HTTP and output contract.}{Documents command args, routes, headers, playlist tags, catalogue and monitor schema.}{Use it to check callers and integration expectations. Its sample cue lengths are illustrative.}
+\fileentry{docs/TRENDS.md}{Instructor trend notes.}{Provides starter streaming trends and mini-project ideas.}{Context for Part A. The team's own dated review lives under \code{submission/}.}
+\fileentry{campus-team/assets/README.md}{Programme provenance and licences.}{Credits the source works, links licenses, explains the MP4 conversion and includes a rebuild command.}{Attach these credits when discussing the final assets and prepared derivatives.}
+\fileentry{submission/README.md}{Final handoff and evidence map.}{Combines launch, acceptance, guide validation and experiment reproduction commands.}{Start here to reproduce checks and find corresponding submitted artifacts.}
+
+\clearpage
+\fileentry{submission/REPORT.md}{Engineering report.}{Records final builds, fixes, experiment methods, results and platform limits.}{Use it as the summary and open linked raw artifacts for numerical questions.}
+\fileentry{submission/ANSWERS.md}{Five written assignment answers.}{Contains the discontinuity formula, cue bytes and bit fields, and comparisons of signalling and caching.}{Pairs the fixed manifest and decoder evidence with the standards discussion.}
+\fileentry{submission/TRENDS.md}{Part A submission.}{Lists the five dated media trends, cited articles, proposals and FAST justification.}{Explains the rationale for choosing the channel build.}
+\fileentry{submission/BREAK-LABELS.md}{Labelling criteria and final cut rationale.}{Lists six natural handoffs, the absent natural labels in the montage and its chosen editorial slot.}{Explains the ground truth used by the detector experiment and cuts used for playout.}
+\fileentry{submission/demo-break-labels.json}{Synthetic detector reference labels.}{Maps programme IDs to synthetic expected cut times.}{Input for earlier smoke and detector runs in \code{break-detection-demo/}.}
+\fileentry{submission/final-break-labels.json}{Real-library reference labels.}{Maps lecture and interview IDs to six handoff times and robotics to an empty list.}{Input to the reported natural-break scoring.}
+
+\section{Input media inventory}
+\begin{tabularx}{\linewidth}{P{64mm}Y}
+\toprule
+\textbf{Tracked MP4} & \textbf{Usage}\\
+\midrule
+\repo{campus-team/assets/lecture.mp4} & MITx circuits lecture, programme ID \code{lecture}, CC BY-SA 4.0.\\
+\repo{campus-team/assets/campus-news.mp4} & American University student interviews, CC BY-SA 4.0.\\
+\repo{campus-team/assets/club.mp4} & University of Leeds Baxter trials, programme ID \code{club}, CC BY 4.0.\\
+\repo{mychannel/assets/codecs101.mp4} & Synthetic programme with an artificial chapter gap, used by demo configs.\\
+\repo{mychannel/assets/campus-news.mp4} & Synthetic news fixture. Its basename matches the separate credited news film.\\
+\repo{mychannel/assets/robot-lab.mp4} & Synthetic robotics programme for the demo schedule.\\
+\repo{mychannel/assets/ad_fest.mp4} & Synthetic 8-second Fest promo.\\
+\repo{mychannel/assets/ad_canteen.mp4} & Synthetic 4-second Canteen promo.\\
+\repo{mychannel/assets/ad_library.mp4} & Synthetic 12-second Library promo.\\
+\repo{mychannel/assets/slate.mp4} & Shared synthetic break filler for House and unused ad slots.\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section{How to read the saved artifacts}
+All the paths in the next section are under \code{submission/evidence/}. Start with \code{final/} for Campus FAST or \code{final-2/} for After Class. The \code{demo/} and \code{demo-2/} trees are synthetic rehearsal runs. Top-level experiment folders preserve earlier runs.
+
+\begin{tabularx}{\linewidth}{P{52mm}Y}
+\toprule
+\textbf{Artifact type} & \textbf{How to interpret it}\\
+\midrule
+Preparation summary/log and catalogue & Time, loop and target in \code{prepare.json}, asset count and cut indices in the log, per-asset offsets and slot durations in the catalogue. Runtime absolute paths can refer to the machine that collected the run.\\
+FFprobe profiles and source provenance & \code{profiles.json} has comparable sample TS stream parameters. \code{source-profiles.json} captures source URLs, source and converted format probes and digests.\\
+Manifest snapshots and fixed-clock results & Inspect the headers, PDTs and URI differences in \code{.m3u8}. The frozen origin time gives the comparable window. JSON records sequence triples, cue bytes/CRC and restart checks.\\
+Monitors and beacon logs & Monitor JSON records counts and errors across a timed observation. Beacon JSONL is one record per event. Use session, break, ad and event fields to compare it to a trace.\\
+Record metadata and transport stream & \code{record.json} reports the FFprobe length. Open the \code{.ts} file in VLC to inspect a capture. Earlier trial files retain evidence of timestamp-threshold investigation.\\
+Guide, DTD and validation & XML lists listings in UTC. The DTD defines allowed structure. The validation transcript and timeline result report different checks.\\
+Browser trace, log and WebM & Look for fragment changes and interstitial events in JSON, timestamped console lines in logs, and the visible ad or slate transition in WebM. Match ad fetches to playback events.\\
+Cache counts and access logs & Each feed's log identifies route and origin/cache result per request. The summary aggregates requests and hits by type.\\
+Splice traces, logs and counters & Compare matched cases at the same slot. The LibVLC counter files sample decode, loss and presentation metrics. Log line counts are transport warnings.\\
+Detector and latency CSV/JSON & Detector files show candidates, reference labels and scores. Latency CSV lists trials, while JSON groups ranges and medians.\\
+Test/CLI outputs and coexistence & Test transcripts show pass counts and versions. Coexistence and launch-port files show independent origin/config pairs and schedules.\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section{Tracked evidence index}
+Each entry shows its filename under the printed group. Open an entry to see its complete repository path at the documented commit.
+\begingroup
+\renewcommand{\arraystretch}{1.10}
+\setlength{\LTpre}{2pt}
+\setlength{\LTpost}{2pt}
+\input{file-index.tex}
+\endgroup
+
+\clearpage
+\section{Mentor follow-up questions}
+\q{Where is the channel clock kept?}{The config supplies a UTC epoch. Each request recomputes its position from that epoch and the loop. \code{Timeline.live_edge()} derives the current global index. \repo{fastchan/timeline.py}}
+\q{Why can the first listed programme differ from the config's first item?}{The config defines loop order. Your wall clock determines the position inside that loop. The guide and HLS use the same timeline. \repo{fastchan/config.py}, \repo{fastchan/epg.py}}
+\q{Where do the last published and currently airing positions differ?}{The window ends at edge minus one. The edge is the airing segment. \code{/status} reports the last published sequence and uses the airing segment for the break flag. \evidence{final/fixed-clock.json}}
+\q{Why do programmes have sub-four-second fragments?}{Programme cuts add keyframes and split at editorial offsets and file ends. Ads and slate fill whole slots. The lecture capture shows a 0.480-second fragment immediately before its break. \evidence{final/snapshot-house.m3u8}}
+\q{What if a current break starts before the first visible segment?}{The manifest repeats the range with the same stable ID and original UTC start. It uses a continuation tag for a later break slot. \repo{fastchan/hls.py}, \repo{tests/test_units.py}}
+\q{Why does discontinuity sequence exclude the first visible segment's own tag?}{That tag still appears in the playlist. The header counts only prior discontinuities, and the player reads the in-window tag separately. \repo{fastchan/timeline.py}}
+\q{What keeps ad URLs stable between refreshes?}{The session owns a decision for each break. The same break and slot reuse the selected fragments and query context. \repo{fastchan/ads.py}, \repo{fastchan/hls.py}}
+\q{What applies the cap under simultaneous requests?}{\code{decide()} holds one lock for cache, eligibility and recording selections. A selected ad counts immediately and ages out of the one-hour eligibility window. \repo{fastchan/ads.py}, \repo{tests/test_units.py}}
+\q{Does the origin derive a viewer's geography or device?}{The demo uses caller-supplied values, normalizes them and stores them when creating the session. A new session can use new values. \repo{fastchan/server.py}, \repo{fastchan/ads.py}}
+\q{How can a full delivery beacon come from a viewer who stopped?}{A buffered GET can fetch an ad's last segment before the playback clock gets there. The saved stop test saw two completion events but reached only one playing ad fragment. \evidence{final/browser/beacon-stop.json}}
+\q{Why can the 25\% and 75\% columns be zero?}{Quartile resolution depends on fragments. Index zero emits an impression, and a two-fragment ad's second fetch maps to midpoint and completion. \repo{fastchan/ads.py}}
+
+\clearpage
+\q{Why does the cap reset after restart?}{The session dictionary and selection history live in the origin process. The JSONL output preserves prior delivery records for investigation. \evidence{final/fixed-clock.json}}
+\q{What happens when SGAI has no ad fill?}{The list can contain no assets. The primary playlist still contains slate. The tested browser resumed the lecture after slate and recovered from a buffer-stall event. \evidence{final/browser/sgai-no-fill.json}}
+\q{Does a logged SGAI decision prove it was played?}{The origin logs a \texttt{decision} when it returns an asset list. Inspect browser events and the recording for presentation evidence. \repo{fastchan/server.py}, \evidence{final/browser/sgai-filled.webm}}
+\q{What did the proxy cache successfully share?}{Prepared media paths shared bytes with 97.6--98.0\% hit rates. The personalized URLs and the live playlist policy sent the measured playlist and private ad requests to the origin. \evidence{final/cache/summary.json}}
+\q{Why do XMLTV and HLS show different units?}{XMLTV describes long programme start/stop intervals in UTC. HLS describes seconds per media fragment and includes each fragment's PDT. The break lives inside a programme's guide interval. \repo{fastchan/epg.py}, \repo{fastchan/hls.py}}
+\q{Why do After Class monitors count six cue-outs and five cue-ins?}{Monitor counts are bounded by the observation interval. An observation can end before the final break's closing segment is published. The three reports still have zero monitor errors. \evidence{final-2/house-monitor.json}}
+\q{What did testing say about Safari, TV or audible clicks?}{Safari and a smart TV were unavailable. Chrome playback and VLC decoding/counters were exercised. Audible dropouts and visual sync were outside the sampled metrics. \repo{submission/REPORT.md}}
+\q{Why does CLI recording have the 0.5-second threshold?}{Some ad joins reset MPEG-TS timestamps by less than FFmpeg's 10-second default. The lower threshold corrects those jumps before the output time limit. \repo{fastchan/cli.py}, \evidence{demo/record-splice-qa.json}}
+\q{How would you reproduce the same break for a reviewer?}{Use the saved fixed-clock manifests or run \code{scripts.check_channel}. Its phased test origin freezes the clock near a break while normal serving uses wall time. \repo{scripts/check_channel.py}, \evidence{final/fixed-clock.json}}
+\q{What makes After Class independent?}{A separate config orders the same MP4s differently and sets its own XMLTV ID and work folder. A separate origin gives it its own session state. \evidence{final-2/coexistence.json}}
+\q{Which test should I show for M1?}{Show the unit fixtures for the three published cue samples and the generated round trip, then match the final captured cue and its successful CRC check. \repo{tests/test_units.py}, \evidence{final/fixed-clock.json}}
+\end{document}

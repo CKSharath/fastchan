@@ -1,0 +1,15 @@
+{
+  "url": "http://127.0.0.1:13702/ssai/live.m3u8?geo=IN&device=mobile",
+  "polls": 298,
+  "segments": 160,
+  "discontinuities": 44,
+  "cue_out": 8,
+  "cue_in": 9,
+  "interstitials": 0,
+  "ad_segments": 11,
+  "segment_fetch_ms_max": 30.6,
+  "bytes": 30998568,
+  "errors": [],
+  "error_count": 0,
+  "ok": true
+}

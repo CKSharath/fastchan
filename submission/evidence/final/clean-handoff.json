@@ -1,0 +1,24 @@
+[
+  {
+    "config": "channel.toml",
+    "channel": "campus-fast",
+    "programmes": [
+      "American University Students Talk About Wikipedia",
+      "MITx Circuits and Electronics",
+      "University of Leeds Baxter Robot Demonstration"
+    ],
+    "segments_per_loop": 93,
+    "breaks_per_loop": 3
+  },
+  {
+    "config": "channel-2.toml",
+    "channel": "campus-fast-after-class",
+    "programmes": [
+      "American University Students Talk About Wikipedia",
+      "MITx Circuits and Electronics",
+      "University of Leeds Baxter Robot Demonstration"
+    ],
+    "segments_per_loop": 93,
+    "breaks_per_loop": 3
+  }
+]

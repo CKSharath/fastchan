@@ -1,0 +1,1 @@
+PASS: XMLTV validated against the upstream DTD with xmllint (libxml2 2.9.14).

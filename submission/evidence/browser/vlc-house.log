@@ -1,0 +1,65 @@
+main debug: VLC media player - 3.0.23 Vetinari
+main warning: cannot read C:\Users\shash\AppData\Local\Temp\codex-fastchan-submission-tools\vlc-3.0.23\plugins\plugins.dat: No error
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 8) for PID 17
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 2) for PID 0
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 2) for PID 4096
+main debug: looking for video decoder module matching "any": 19 candidates
+main debug: using video decoder module "avcodec"
+main debug: looking for audio decoder module matching "any": 21 candidates
+main debug: using audio decoder module "faad"
+main debug: looking for audio decoder module matching "any": 21 candidates
+main debug: using audio decoder module "faad"
+main debug: looking for video decoder module matching "any": 19 candidates
+main debug: using video decoder module "avcodec"
+avcodec debug: available hardware decoder output format 53 (dxva2_vld)
+avcodec debug: available hardware decoder output format 118 (d3d11va_vld)
+avcodec debug: available hardware decoder output format 174 (d3d11)
+avcodec debug: available software decoder output format 0 (yuv420p)
+main debug: looking for hw decoder module matching "any": 2 candidates
+d3d11va debug: - 'Unknown decoder 0xc58b9a06-0x7e89-0x11e1-0xbb0070b34824019b' is supported
+d3d11va debug: - 'H.264 variable-length decoder, no film grain technology' is supported
+d3d11va debug: - 'H.264 variable-length decoder, no film grain technology, Flash' is supported
+d3d11va debug: - 'Unknown decoder 0x9901ccd3-0xca12-0x4b7e-0x867ae2223d9255c3' is supported
+d3d11va debug: - 'Unknown decoder 0xd1c20509-0xae7b-0x4e72-0xae3b49f88d58992f' is supported
+d3d11va debug: - 'Unknown decoder 0xea72396a-0x67ec-0x4781-0xbede56f498f04ef2' is supported
+d3d11va debug: - 'Unknown decoder 0xc152ca8f-0x738c-0x461b-0xad89fc292cf8f162' is supported
+d3d11va debug: - 'Unknown decoder 0x514a356c-0x7027-0x4aff-0x8a60afd2c1f672f1' is supported
+d3d11va debug: - 'Unknown decoder 0x65d1fa41-0x58af-0x453a-0x9cab5d981156da9f' is supported
+d3d11va debug: - 'Unknown decoder 0x2db154b6-0xdbb2-0x4079-0xa3ff60d7a898a6ab' is supported
+d3d11va debug: - 'Unknown decoder 0xc74a3fd0-0xd713-0x4581-0xa02e8edfb112ace3' is supported
+d3d11va debug: - 'Unknown decoder 0x603a4756-0xa864-0x4f91-0xbb622c935b7a1391' is supported
+d3d11va debug: - 'Unknown decoder 0x84ad67f6-0x4c21-0x419a-0x9f0b24f0578906c1' is supported
+d3d11va debug: Trying to use 'H.264 variable-length decoder, no film grain technology' as input
+d3d11va debug: NV12 output is supported for decoder H.264 variable-length decoder, no film grain technology.
+d3d11va debug: Using output format NV12 for decoder H.264 variable-length decoder, no film grain technology
+d3d11va debug: va_pool_SetupDecoder id 27 640x368 count: 24
+d3d11va debug: ID3D11VideoDecoderOutputView succeed with 24 surfaces (640x368)
+d3d11va debug: we got 11 decoder configurations
+d3d11va debug: DxCreateDecoderSurfaces succeed
+main debug: using hw decoder module "d3d11va"
+main debug: Received first picture
+main debug: Decoder wait done in 243 ms
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 8) for PID 17
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 2) for PID 0
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 2) for PID 4096
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 8) for PID 17
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 2) for PID 0
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 2) for PID 4096
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 8) for PID 17
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 2) for PID 0
+ts error: libdvbpsi error (PSI decoder): TS discontinuity (received 0, expected 2) for PID 4096
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: waiting decoder fifos to empty
+main debug: killing decoder fourcc `h264'
+main debug: killing decoder fourcc `mp4a'

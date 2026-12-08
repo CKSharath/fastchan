@@ -1,0 +1,27 @@
+$kind: http-request
+name: sgai-assets
+order: 5000
+method: GET
+url: '{{base_url}}/sgai/assets.json?s=postman-assets&b=8897&d=12&geo=US&device=tv'
+queryParams:
+  - key: s
+    value: 'postman-assets'
+  - key: b
+    value: '8897'
+  - key: d
+    value: '12'
+  - key: geo
+    value: 'US'
+  - key: device
+    value: 'tv'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('sgai-assets matches the demo contract', function () {
+        pm.response.to.have.status(200);
+        const items = pm.response.json().ASSETS;
+        pm.expect(items).to.have.lengthOf(1);
+        pm.expect(items[0].URI).to.match(/^\/vod\/ad\/library\.m3u8/);
+        pm.expect(items[0].DURATION).to.equal(12);
+      });

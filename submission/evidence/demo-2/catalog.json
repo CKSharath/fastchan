@@ -1,0 +1,400 @@
+{
+  "segment_duration": 4,
+  "programs": {
+    "codecs101": {
+      "title": "Codecs 101 (demo)",
+      "segments": [
+        {
+          "uri": "00000.ts",
+          "start": 0.0,
+          "duration": 4.08
+        },
+        {
+          "uri": "00001.ts",
+          "start": 4.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00002.ts",
+          "start": 8.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00003.ts",
+          "start": 12.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00004.ts",
+          "start": 16.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00005.ts",
+          "start": 20.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00006.ts",
+          "start": 24.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00007.ts",
+          "start": 28.08,
+          "duration": 2.0
+        },
+        {
+          "uri": "00008.ts",
+          "start": 30.08,
+          "duration": 2.0
+        },
+        {
+          "uri": "00009.ts",
+          "start": 32.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00010.ts",
+          "start": 36.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00011.ts",
+          "start": 40.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00012.ts",
+          "start": 44.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00013.ts",
+          "start": 48.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00014.ts",
+          "start": 52.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00015.ts",
+          "start": 56.08,
+          "duration": 4.0
+        }
+      ],
+      "break_before_segment": [
+        8
+      ],
+      "break_duration": 12,
+      "duration": 60.08
+    },
+    "campus-news": {
+      "title": "Campus News (demo)",
+      "segments": [
+        {
+          "uri": "00000.ts",
+          "start": 0.0,
+          "duration": 4.08
+        },
+        {
+          "uri": "00001.ts",
+          "start": 4.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00002.ts",
+          "start": 8.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00003.ts",
+          "start": 12.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00004.ts",
+          "start": 16.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00005.ts",
+          "start": 20.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00006.ts",
+          "start": 24.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00007.ts",
+          "start": 28.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00008.ts",
+          "start": 32.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00009.ts",
+          "start": 36.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00010.ts",
+          "start": 40.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00011.ts",
+          "start": 44.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00012.ts",
+          "start": 48.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00013.ts",
+          "start": 52.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00014.ts",
+          "start": 56.08,
+          "duration": 4.0
+        }
+      ],
+      "break_before_segment": [
+        5
+      ],
+      "break_duration": 12,
+      "duration": 60.08
+    },
+    "robot-lab": {
+      "title": "Robot Lab (demo)",
+      "segments": [
+        {
+          "uri": "00000.ts",
+          "start": 0.0,
+          "duration": 4.08
+        },
+        {
+          "uri": "00001.ts",
+          "start": 4.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00002.ts",
+          "start": 8.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00003.ts",
+          "start": 12.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00004.ts",
+          "start": 16.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00005.ts",
+          "start": 20.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00006.ts",
+          "start": 24.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00007.ts",
+          "start": 28.08,
+          "duration": 2.0
+        },
+        {
+          "uri": "00008.ts",
+          "start": 30.08,
+          "duration": 2.0
+        },
+        {
+          "uri": "00009.ts",
+          "start": 32.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00010.ts",
+          "start": 36.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00011.ts",
+          "start": 40.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00012.ts",
+          "start": 44.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00013.ts",
+          "start": 48.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00014.ts",
+          "start": 52.08,
+          "duration": 4.0
+        },
+        {
+          "uri": "00015.ts",
+          "start": 56.08,
+          "duration": 4.0
+        }
+      ],
+      "break_before_segment": [
+        8
+      ],
+      "break_duration": 12,
+      "duration": 60.08
+    }
+  },
+  "ads": {
+    "fest": {
+      "advertiser": "Campus Fest (demo promo)",
+      "duration": 8,
+      "segments": [
+        {
+          "uri": "00000.ts",
+          "start": 0.0,
+          "duration": 4.0
+        },
+        {
+          "uri": "00001.ts",
+          "start": 4.0,
+          "duration": 4.0
+        }
+      ]
+    },
+    "canteen": {
+      "advertiser": "Campus Canteen (demo promo)",
+      "duration": 4,
+      "segments": [
+        {
+          "uri": "00000.ts",
+          "start": 0.0,
+          "duration": 4.0
+        }
+      ]
+    },
+    "library": {
+      "advertiser": "Campus Library (demo promo)",
+      "duration": 12,
+      "segments": [
+        {
+          "uri": "00000.ts",
+          "start": 0.0,
+          "duration": 4.0
+        },
+        {
+          "uri": "00001.ts",
+          "start": 4.0,
+          "duration": 4.0
+        },
+        {
+          "uri": "00002.ts",
+          "start": 8.0,
+          "duration": 4.0
+        }
+      ]
+    }
+  },
+  "slate": {
+    "segments": [
+      {
+        "uri": "00000.ts",
+        "start": 0.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00001.ts",
+        "start": 4.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00002.ts",
+        "start": 8.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00003.ts",
+        "start": 12.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00004.ts",
+        "start": 16.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00005.ts",
+        "start": 20.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00006.ts",
+        "start": 24.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00007.ts",
+        "start": 28.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00008.ts",
+        "start": 32.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00009.ts",
+        "start": 36.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00010.ts",
+        "start": 40.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00011.ts",
+        "start": 44.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00012.ts",
+        "start": 48.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00013.ts",
+        "start": 52.0,
+        "duration": 4.0
+      },
+      {
+        "uri": "00014.ts",
+        "start": 56.0,
+        "duration": 4.0
+      }
+    ],
+    "duration": 60.0
+  }
+}

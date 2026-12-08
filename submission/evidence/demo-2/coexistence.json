@@ -1,0 +1,30 @@
+[
+  {
+    "channel_id": "campus-fast-demo",
+    "schedule": [
+      "codecs101",
+      "campus-news",
+      "robot-lab"
+    ],
+    "playlist_paths": [
+      "/channel/live.m3u8",
+      "/ssai/live.m3u8?geo=IN&device=mobile",
+      "/sgai/live.m3u8?session=qa-sgai&geo=IN&device=mobile"
+    ],
+    "origin": "http://127.0.0.1:8707"
+  },
+  {
+    "channel_id": "campus-fast-after-class-demo",
+    "schedule": [
+      "robot-lab",
+      "codecs101",
+      "campus-news"
+    ],
+    "playlist_paths": [
+      "/channel/live.m3u8",
+      "/ssai/live.m3u8?geo=IN&device=mobile",
+      "/sgai/live.m3u8?session=qa-sgai&geo=IN&device=mobile"
+    ],
+    "origin": "http://127.0.0.1:8717"
+  }
+]

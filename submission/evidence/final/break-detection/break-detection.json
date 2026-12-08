@@ -1,0 +1,216 @@
+{
+  "tolerance_s": 1.0,
+  "programmes": {
+    "lecture": {
+      "labels_s": [
+        76.5,
+        92.1
+      ],
+      "methods": {
+        "default": {
+          "detections_s": [],
+          "matches": [],
+          "false_positives_s": [],
+          "false_negatives_s": [
+            76.5,
+            92.1
+          ],
+          "precision": null,
+          "recall": 0.0
+        },
+        "tuned": {
+          "detections_s": [],
+          "matches": [],
+          "false_positives_s": [],
+          "false_negatives_s": [
+            76.5,
+            92.1
+          ],
+          "precision": null,
+          "recall": 0.0
+        },
+        "shot_boundary": {
+          "detections_s": [
+            2.135467,
+            3.169833,
+            4.237567,
+            5.672333,
+            21.888533,
+            23.490133,
+            24.391033,
+            25.692333,
+            26.760067,
+            27.8278,
+            28.9289,
+            30.03,
+            31.598233,
+            48.581867,
+            50.1501,
+            51.3513,
+            54.087367,
+            54.6546,
+            55.7557,
+            57.590867,
+            59.192467,
+            63.4634,
+            66.5665,
+            68.301567,
+            69.035633,
+            70.9709,
+            74.340933,
+            75.141733,
+            76.209467,
+            88.021267,
+            89.2892,
+            92.325567,
+            98.064633,
+            99.132367,
+            108.074633,
+            109.042267,
+            110.6105,
+            111.744967,
+            112.479033,
+            113.146367,
+            117.283833
+          ],
+          "matches": [
+            {
+              "label_s": 76.5,
+              "detection_s": 76.209467
+            },
+            {
+              "label_s": 92.1,
+              "detection_s": 92.325567
+            }
+          ],
+          "false_positives_s": [
+            2.135467,
+            3.169833,
+            4.237567,
+            5.672333,
+            21.888533,
+            23.490133,
+            24.391033,
+            25.692333,
+            26.760067,
+            27.8278,
+            28.9289,
+            30.03,
+            31.598233,
+            48.581867,
+            50.1501,
+            51.3513,
+            54.087367,
+            54.6546,
+            55.7557,
+            57.590867,
+            59.192467,
+            63.4634,
+            66.5665,
+            68.301567,
+            69.035633,
+            70.9709,
+            74.340933,
+            75.141733,
+            88.021267,
+            89.2892,
+            98.064633,
+            99.132367,
+            108.074633,
+            109.042267,
+            110.6105,
+            111.744967,
+            112.479033,
+            113.146367,
+            117.283833
+          ],
+          "false_negatives_s": [],
+          "precision": 0.04878048780487805,
+          "recall": 1.0
+        }
+      }
+    },
+    "campus-news": {
+      "labels_s": [
+        7.6,
+        22.0,
+        48.9,
+        56.9
+      ],
+      "methods": {
+        "default": {
+          "detections_s": [],
+          "matches": [],
+          "false_positives_s": [],
+          "false_negatives_s": [
+            7.6,
+            22.0,
+            48.9,
+            56.9
+          ],
+          "precision": null,
+          "recall": 0.0
+        },
+        "tuned": {
+          "detections_s": [],
+          "matches": [],
+          "false_positives_s": [],
+          "false_negatives_s": [
+            7.6,
+            22.0,
+            48.9,
+            56.9
+          ],
+          "precision": null,
+          "recall": 0.0
+        },
+        "shot_boundary": {
+          "detections_s": [
+            12.8128
+          ],
+          "matches": [],
+          "false_positives_s": [
+            12.8128
+          ],
+          "false_negatives_s": [
+            7.6,
+            22.0,
+            48.9,
+            56.9
+          ],
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "club": {
+      "labels_s": [],
+      "methods": {
+        "default": {
+          "detections_s": [],
+          "matches": [],
+          "false_positives_s": [],
+          "false_negatives_s": [],
+          "precision": null,
+          "recall": null
+        },
+        "tuned": {
+          "detections_s": [],
+          "matches": [],
+          "false_positives_s": [],
+          "false_negatives_s": [],
+          "precision": null,
+          "recall": null
+        },
+        "shot_boundary": {
+          "detections_s": [],
+          "matches": [],
+          "false_positives_s": [],
+          "false_negatives_s": [],
+          "precision": null,
+          "recall": null
+        }
+      }
+    }
+  }
+}

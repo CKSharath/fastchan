@@ -1,0 +1,76 @@
+{
+  "snapshot_epoch_s": 1767226066.6599998,
+  "sequences": {
+    "house": [
+      115,
+      31,
+      6
+    ],
+    "ssai": [
+      115,
+      31,
+      6
+    ],
+    "sgai": [
+      115,
+      31,
+      6
+    ]
+  },
+  "status": {
+    "channel": "Campus FAST (Demo)",
+    "now": "2026-01-01T00:07:46.660Z",
+    "program": "codecs101",
+    "program_start": "2026-01-01T00:07:12.480Z",
+    "program_end": "2026-01-01T00:08:24.560Z",
+    "in_break": true,
+    "media_sequence_edge": 120,
+    "loop_duration_s": 216.24,
+    "segments_per_loop": 56,
+    "breaks_per_loop": 3,
+    "sessions": 1,
+    "beacons": 0,
+    "requests": 6,
+    "up_s": 0.0,
+    "next": [
+      {
+        "title": "Codecs 101 (demo)",
+        "start": "2026-01-01T00:07:12.480Z"
+      },
+      {
+        "title": "Campus News (demo)",
+        "start": "2026-01-01T00:08:24.560Z"
+      },
+      {
+        "title": "Robot Lab (demo)",
+        "start": "2026-01-01T00:09:36.640Z"
+      },
+      {
+        "title": "Codecs 101 (demo)",
+        "start": "2026-01-01T00:10:48.720Z"
+      }
+    ]
+  },
+  "house_unchanged_after_restart": true,
+  "ssai_sessions_reset_after_restart": true,
+  "sgai_varies_by_viewer": true,
+  "cue_out_hex": "0xFC302500000000000000FFF01405000000067FEFFFCB5A4AC0FE00107AC0000100000000B65EBBF8",
+  "cue_out": {
+    "command_type": 5,
+    "command": "splice_insert",
+    "pts_adjustment": 0,
+    "crc_ok": true,
+    "splice_event_id": 6,
+    "cancel": false,
+    "out_of_network": true,
+    "splice_immediate": false,
+    "pts_time": 7706659520,
+    "auto_return": true,
+    "break_duration": 12.0,
+    "unique_program_id": 1,
+    "avail_num": 0,
+    "avails_expected": 0,
+    "pts_seconds": 85629.550222,
+    "descriptors": []
+  }
+}

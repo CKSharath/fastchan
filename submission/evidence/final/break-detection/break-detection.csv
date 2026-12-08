@@ -1,0 +1,10 @@
+programme,method,matched,false_positives,false_negatives,precision,recall
+lecture,default,0,0,2,,0.0
+lecture,tuned,0,0,2,,0.0
+lecture,shot_boundary,2,39,0,0.04878048780487805,1.0
+campus-news,default,0,0,4,,0.0
+campus-news,tuned,0,0,4,,0.0
+campus-news,shot_boundary,0,1,4,0.0,0.0
+club,default,0,0,0,,
+club,tuned,0,0,0,,
+club,shot_boundary,0,0,0,,

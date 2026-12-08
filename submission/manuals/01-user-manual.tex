@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\GuideName}{User Manual}
+\input{manual-style.tex}
+\begin{document}
+\guidecover{User Manual}{Set up, watch and verify both channels}{Installation and operations}{Use this guide to run the submitted Campus FAST channel on your laptop. Start with the Windows steps or use the Linux and WSL equivalents. The two origins use the same three programme videos and different running orders. The prepared media and local test captures stay on your machine.}
+
+\section{Before you start}
+Open a terminal in the project directory containing \code{pyproject.toml}, \code{fastchan/}, \code{campus-team/}, and \code{submission/}. If you downloaded a larger course archive, open its \code{mini_projects/13-fast-channel} subdirectory. Run the commands from that folder in every terminal.
+
+\begin{tabularx}{\linewidth}{P{35mm}Y}
+\toprule
+\textbf{Requirement} & \textbf{What to check}\\
+\midrule
+Python & Version 3.11 or later with \code{venv} and \code{pip}.\\
+FFmpeg and FFprobe & Version 6 or later recommended by the submission. Both executables must be on the terminal's PATH. FFmpeg needs the \code{libx264} encoder.\\
+Programme and ad media & The commit includes three credited campus clips in \code{campus-team/assets/} and the demo promos and slate in \code{mychannel/assets/}. Use a complete checkout with these MP4 files.\\
+Browser & Use desktop Chrome for the demonstrated browser flow. The built-in page loads hls.js 1.7.4 from a CDN. Local prep, manifests, segments and CLI checks use only the local machine after setup.\\
+Optional tools & VLC for a direct House feed check, \code{xmllint} for DTD validation, GNU Make and Bash for the starter self-test. Experiment tools appear in Section~\ref{sec:verify}.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Install in native Windows PowerShell}
+\begin{commands}
+python --version
+ffmpeg -version
+ffprobe -version
+ffmpeg -hide_banner -encoders 2>&1 | Select-String libx264
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+.\.venv\Scripts\python.exe -m fastchan doctor
+\end{commands}
+Use the venv's Python directly throughout this guide. The last line should find both executable paths. The encoder command should print a row for \code{libx264}. Installation can use the network to obtain the editable build and test dependencies. The installed channel itself uses only the Python standard library alongside FFmpeg and FFprobe.
+
+\subsection{Install on Linux or in WSL}
+In an Ubuntu WSL terminal, \code{cd} to the repo under \code{/mnt/c/} or use its Linux-side clone. Use Linux Python and FFmpeg binaries. If you also use the Windows venv from the same directory, give the Linux environment its own name.
+\begin{commands}
+python3 --version
+ffmpeg -version
+ffprobe -version
+ffmpeg -hide_banner -encoders 2>/dev/null | grep libx264
+make VENV=.venv-linux install
+source .venv-linux/bin/activate
+python -m fastchan doctor
+\end{commands}
+Without Make, use \code{python3 -m venv .venv-linux}, source the same activation script and run \code{python -m pip install -e ".[test]"}. Activate that environment in each new Linux shell. Setup reference. \repo{submission/README.md}
+
+\clearpage
+\section{Prepare and launch both channels}
+\subsection{Windows PowerShell}
+Prepare once before serving. Repeat preparation after changing media, break points or the conformance profile. Restart the origin after a change so it reads the new catalogue. Keep the two \code{serve} commands open in separate terminals.
+\begin{commands}
+# Preparation terminal
+.\.venv\Scripts\python.exe -m fastchan -c campus-team/channel.toml prepare
+.\.venv\Scripts\python.exe -m fastchan -c campus-team/channel-2.toml prepare
+
+# Terminal A
+$py = '.\.venv\Scripts\python.exe'
+& $py -m fastchan -c campus-team/channel.toml serve --host 127.0.0.1 --port 8090
+
+# Terminal B
+$py = '.\.venv\Scripts\python.exe'
+& $py -m fastchan -c campus-team/channel-2.toml serve --host 127.0.0.1 --port 8091
+\end{commands}
+
+\subsection{Linux and WSL}
+Activate the Linux venv as above in each terminal, then use these equivalents.
+\begin{commands}
+# Preparation terminal
+python -m fastchan -c campus-team/channel.toml prepare
+python -m fastchan -c campus-team/channel-2.toml prepare
+
+# Terminal A
+python -m fastchan -c campus-team/channel.toml serve --host 127.0.0.1 --port 8090
+
+# Terminal B
+python -m fastchan -c campus-team/channel-2.toml serve --host 127.0.0.1 --port 8091
+\end{commands}
+
+\subsection{Know what a successful launch looks like}
+\begin{tabularx}{\linewidth}{P{37mm}Y Y}
+\toprule
+& \textbf{Campus FAST} & \textbf{Campus FAST After Class}\\
+\midrule
+Player & \href{http://127.0.0.1:8090/}{127.0.0.1:8090} & \href{http://127.0.0.1:8091/}{127.0.0.1:8091}\\
+Schedule order & MITx lecture, student interviews, robotics & Robotics, MITx lecture, student interviews\\
+Channel ID & \code{campus-fast} & \code{campus-fast-after-class}\\
+Output folder & \code{campus-team/.fastchan-team/} & \code{campus-team/.fastchan-team-2/}\\
+\bottomrule
+\end{tabularx}
+
+Each preparation prints a JSON summary and writes \code{catalog.json}, per-asset \code{segments.csv} and prepared \code{.ts} files. The checks from this commit found 93 timeline segments, three 12-second breaks, a 351.04-second loop and target duration 4 on each channel. Some programme fragments are shorter than four seconds because of forced editorial cuts and asset ends. The clock joins the loop where it is airing at launch, so the first prepared title can differ from what appears when your browser connects. Stop a local origin with Ctrl+C in its terminal. \evidence{final/prepare.json}, \evidence{final-2/prepare.json}
+
+\clearpage
+\section{Watch the three live feeds}
+Open one of the player URLs, enable playback if the browser asks and unmute to hear the programme. The page starts muted. Click the mode button after changing the \textbf{geo} or \textbf{device} field. Selecting a mode rebuilds the player and makes a fresh personalized session. Leave the chosen feed running until you see a break. Server status follows wall-clock playout and the player's buffer can put browser video behind it.
+
+\begin{tabularx}{\linewidth}{P{24mm}P{44mm}Y}
+\toprule
+\textbf{Button} & \textbf{Feed path} & \textbf{What to look for}\\
+\midrule
+House & \code{/channel/live.m3u8} & Programme, slate during the break, then programme. The fragment log can show cue and discontinuity tags.\\
+SSAI & \code{/ssai/live.m3u8} & A filled break has \code{/ssai/ad/} fragments in the live playlist, and the player labels playing ad fragments \textbf{AD}. A partial pod leaves slate in the remaining slots.\\
+SGAI & \code{/sgai/live.m3u8} & Use the in-page player with the interstitials option enabled. On a filled break, look for \texttt{interstitial started} and \texttt{interstitial ended}, followed by resumed programme.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Inspect the origin from PowerShell}
+\begin{commands}
+$base = 'http://127.0.0.1:8090'
+Invoke-RestMethod "$base/status" | ConvertTo-Json -Depth 6
+curl.exe -fsS "$base/channel/live.m3u8"
+curl.exe -fsSL "$base/ssai/live.m3u8?geo=IN&device=mobile"
+curl.exe -fsS "$base/sgai/live.m3u8?session=review&geo=IN&device=mobile"
+Invoke-RestMethod "$base/ads/beacons" | ConvertTo-Json -Depth 6
+\end{commands}
+On Linux/WSL use \code{base=http://127.0.0.1:8090} and \code{curl -fsS} (add \code{-L} for the SSAI redirect). Swap port 8090 for 8091 for After Class. The manifest shows only the current sliding window, so repeat a request near a break for cue or ad tags. A playlist fetch can select a pod. Delivery beacon records require successfully fetched SSAI ad segments.
+
+\subsection{Play the House feed directly in VLC}
+Use \textbf{Media} $\rightarrow$ \textbf{Open Network Stream}. Paste \href{http://127.0.0.1:8090/channel/live.m3u8}{\code{http://127.0.0.1:8090/channel/live.m3u8}} and start playback. Use the browser for the demonstrated SGAI experience. Recorded SGAI playback is available when a live viewing session would take too long. \evidence{final/browser/sgai-filled.webm}, \evidence{final/browser/sgai-no-fill.webm}
+
+\tip{Time a live break.}{Open the guide or status to see what is airing. Each programme has one break and the original loop repeats about every 5 minutes 51 seconds. Allow the player time to reach a break after the origin reaches it.}
+
+\clearpage
+\section{Read and validate the programme guide}
+XMLTV is the electronic programme guide (EPG). Open \href{http://127.0.0.1:8090/epg.xml?hours=3}{Campus FAST XMLTV} or \href{http://127.0.0.1:8091/epg.xml?hours=3}{After Class XMLTV}. The HTTP route starts its query one hour in the past and uses 24 hours by default. The CLI starts its query at the current time and defaults to three hours. Listings that overlap the query can start earlier or end later. Listings include the break in the parent programme's start-to-stop interval. Timestamps are UTC.
+
+\subsection{PowerShell}
+\begin{commands}
+.\.venv\Scripts\python.exe -m fastchan -c campus-team/channel.toml epg --hours 3
+$guide = Join-Path $env:TEMP 'campus-fast-xmltv'
+New-Item -ItemType Directory -Force $guide | Out-Null
+curl.exe -fsS 'http://127.0.0.1:8090/epg.xml?hours=3' -o "$guide\epg.xml"
+Copy-Item submission/evidence/final/xmltv.dtd "$guide\xmltv.dtd"
+xmllint --noout --dtdvalid "$guide\xmltv.dtd" "$guide\epg.xml"
+\end{commands}
+
+\subsection{Linux and WSL}
+\begin{commands}
+python -m fastchan -c campus-team/channel.toml epg --hours 3
+guide=$(mktemp -d)
+curl -fsS 'http://127.0.0.1:8090/epg.xml?hours=3' -o "$guide/epg.xml"
+cp submission/evidence/final/xmltv.dtd "$guide/xmltv.dtd"
+xmllint --noout --dtdvalid "$guide/xmltv.dtd" "$guide/epg.xml"
+\end{commands}
+
+Use the second channel's port and config for its guide. On a successful DTD validation, \code{xmllint --noout} exits 0 without output. The DTD verifies XMLTV structure. The saved timeline comparison separately verifies the channel ID, listing order and UTC boundaries. Open the saved comparisons during the review if \code{xmllint} is unavailable. \evidence{final/epg-timeline.txt}, \evidence{final-2/epg-timeline.txt}
+
+\subsection{Optional short local recording}
+\begin{commands}
+$out = Join-Path $env:TEMP 'campus-review-ssai.ts'
+$url = 'http://127.0.0.1:8090/ssai/live.m3u8?geo=IN&device=mobile'
+.\.venv\Scripts\python.exe -m fastchan record $url $out --seconds 30
+\end{commands}
+On Linux/WSL, invoke \code{python -m fastchan record} with the same quoted URL, a fresh output filename and \code{--seconds 30}. Use VLC to open the result. Inspect the duration printed in JSON. The CLI stream-copies H.264 and AAC, and a requested duration can differ slightly from the measured file duration. The submitted captures were 30.064 seconds and 30.067 seconds. \evidence{final/record.json}, \evidence{final-2/record.json}
+
+\clearpage
+\section{Verify the project}\label{sec:verify}
+\subsection{Run the automated suite}
+\begin{commands}
+# Native PowerShell
+.\.venv\Scripts\python.exe -m pytest -q
+# Linux/WSL with the environment above
+make VENV=.venv-linux test
+make VENV=.venv-linux selftest
+\end{commands}
+The commit's saved pytest run reports 19 passed. The Bash starter self-test creates synthetic media in a temporary directory, monitors all three feeds, records a short clip and reports PASS. Use Bash/WSL for that command. The self-test uses port 18090 by default. \evidence{final/tests.txt}, \evidence{fresh-selftest.txt}
+
+\subsection{Monitor a running channel}
+Start the origin first, then use a third terminal. A quick 60-second run checks live progress. For acceptance use 600 seconds per feed. For a live review use the House line first. Repeat on the second port or run the automated evidence collection below.
+\begin{commands}
+$py = '.\.venv\Scripts\python.exe'
+$base = 'http://127.0.0.1:8090'
+& $py -m fastchan monitor "$base/channel/live.m3u8" --seconds 60
+& $py -m fastchan monitor "$base/ssai/live.m3u8?geo=IN&device=mobile" --seconds 60
+$sgai = "$base/sgai/live.m3u8?session=qa&geo=IN&device=mobile"
+& $py -m fastchan monitor $sgai --seconds 60
+\end{commands}
+Linux/WSL uses \code{python -m fastchan monitor} with the same full URLs, quoted if they have query parameters. Check for \code{"ok": true}, \code{"error_count": 0} and advancing segment counts. Exit 3 flags a failed monitor. \code{--no-fetch} skips the media byte check. If a short run has no cue or interstitial, run longer to observe the timetable. On a Python error, consult stderr and confirm that the port and catalogue are correct.
+
+\subsection{Recreate the evidence with an isolated launch}
+Stop any manual origins before rerunning preparation on the same work folders. Supply unused output paths so previous evidence remains available.
+\begin{commands}
+$py = '.\.venv\Scripts\python.exe'
+$dest = Join-Path $env:TEMP ("campus-check-" + (Get-Date -Format yyyyMMdd-HHmmss))
+$cfg = 'campus-team/channel.toml'
+& $py -m scripts.check_channel --config $cfg --out "$dest\main" --seconds 600
+$cfg = 'campus-team/channel-2.toml'
+& $py -m scripts.check_channel --config $cfg --out "$dest\after" --seconds 600
+\end{commands}
+On Linux/WSL use \code{python -m scripts.check_channel}, the same options and fresh POSIX output paths. The script starts its own local origins and phases its probes around breaks. Locate the three \code{*-monitor.json} files, the fixed-clock check, EPG and recording. For Playwright and PySceneDetect setup, experiment commands and optional VLC/Nginx checks, see the dedicated reproducibility section of the submission. \repo{submission/README.md}
+
+\clearpage
+\section{Troubleshooting}
+\begin{tabularx}{\linewidth}{P{49mm}Y}
+\toprule
+\textbf{What you see} & \textbf{What to check}\\
+\midrule
+\code{python}, \code{ffmpeg} or \code{ffprobe} is unknown & Open a new terminal after adjusting PATH. On Windows use the venv executable shown in this guide. In WSL use Linux-native executables. Verify \code{doctor} and the separate \code{libx264} check.\\
+Python module unavailable & Confirm the current folder contains \code{pyproject.toml}. Run \code{pip install -e ".[test]"} with the same Python executable that runs \code{fastchan}.\\
+Missing \code{catalog.json} or media 404 & Run preparation with the same config passed to \code{serve}. Check that the input MP4 files exist and that \code{prepare} completed. Restart after preparation.\\
+Address already in use & Stop the process you launched on that port or choose a free port and update your URLs. For the mentor demo, 8090 and 8091 match the documented launch.\\
+Page loads but video stays blank & Confirm the feed URL returns an M3U8 and that Chrome can reach jsDelivr. Check the browser console and press Play. For local-origin verification use the House URL in VLC or the CLI monitor.\\
+SGAI shows slate & Check whether there is an interstitial in the current window and inspect its \code{X-ASSET-LIST} URL in Network tools. An empty \code{ASSETS} list leaves slate. Repeated breaks can exhaust the ad cap. Use a fresh player session.\\
+SSAI appears to report an ad early & Browser buffering can fetch a segment before playback reaches it. Compare the fragment trace with the HTTP log and beacons. The status UI shows the broadcaster's current wall-clock segment.\\
+DTD validation cannot find its DTD & Copy \code{xmltv.dtd} beside the export and pass that file to \code{--dtdvalid}. Match the second guide's channel ID to its own configuration.\\
+\bottomrule
+\end{tabularx}
+
+\section{Live-demo checklist}
+\begin{enumerate}
+\item Open both origins and show their current titles. Use their guides to show the different channel IDs. Show the schedule orders if the titles happen to match.
+\item In Chrome, show House playback and open the House playlist. Point to media sequence, discontinuity sequence, and programme date-time. Refresh to watch the window slide.
+\item Use SSAI with geo \texttt{IN} and device \texttt{mobile}. During a filled break show a personalized ad URI and the beacon list. Explain that delivery and viewing can occur at different times.
+\item Switch to SGAI and show an interstitial and its asset list. For a short demo, show the saved browser recordings and their event traces for programme resumption.
+\item Open both guides and one saved successful monitor report. Show the 19-test summary, then use the walkthrough's fixed-clock example if asked to explain cues or sequence math.
+\end{enumerate}
+\end{document}

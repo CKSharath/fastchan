@@ -1,0 +1,90 @@
+{
+  "chrome": "158.0.8127.108",
+  "trials_per_config": 3,
+  "settings": [
+    {
+      "segment_s": 2,
+      "window_segments": 4,
+      "startup_ms": {
+        "median": 221,
+        "min": 207.80000007152557,
+        "max": 376.60000002384186
+      },
+      "latency_ms": {
+        "median": 7236,
+        "min": 6774,
+        "max": 7640
+      }
+    },
+    {
+      "segment_s": 2,
+      "window_segments": 6,
+      "startup_ms": {
+        "median": 241.60000002384186,
+        "min": 233.69999992847443,
+        "max": 259.60000002384186
+      },
+      "latency_ms": {
+        "median": 6955,
+        "min": 6523,
+        "max": 7369
+      }
+    },
+    {
+      "segment_s": 4,
+      "window_segments": 4,
+      "startup_ms": {
+        "median": 219.79999995231628,
+        "min": 216.5,
+        "max": 236.5
+      },
+      "latency_ms": {
+        "median": 12697,
+        "min": 12277,
+        "max": 13110
+      }
+    },
+    {
+      "segment_s": 4,
+      "window_segments": 6,
+      "startup_ms": {
+        "median": 217.79999995231628,
+        "min": 216,
+        "max": 223.80000007152557
+      },
+      "latency_ms": {
+        "median": 14423,
+        "min": 14004,
+        "max": 14831
+      }
+    },
+    {
+      "segment_s": 6,
+      "window_segments": 4,
+      "startup_ms": {
+        "median": 205.39999997615814,
+        "min": 202.70000004768372,
+        "max": 214.20000004768372
+      },
+      "latency_ms": {
+        "median": 21870,
+        "min": 21480,
+        "max": 22256
+      }
+    },
+    {
+      "segment_s": 6,
+      "window_segments": 6,
+      "startup_ms": {
+        "median": 200.39999997615814,
+        "min": 199.79999995231628,
+        "max": 202.20000004768372
+      },
+      "latency_ms": {
+        "median": 23505,
+        "min": 23110,
+        "max": 23904
+      }
+    }
+  ]
+}

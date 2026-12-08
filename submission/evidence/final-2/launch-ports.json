@@ -1,0 +1,38 @@
+[
+  {
+    "port": 8090,
+    "guide_id": "campus-fast",
+    "command": [
+      "-m",
+      "fastchan",
+      "-c",
+      "campus-team/channel.toml",
+      "serve",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8090",
+      "--duration",
+      "8"
+    ],
+    "feeds_ok": 3
+  },
+  {
+    "port": 8091,
+    "guide_id": "campus-fast-after-class",
+    "command": [
+      "-m",
+      "fastchan",
+      "-c",
+      "campus-team/channel-2.toml",
+      "serve",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8091",
+      "--duration",
+      "8"
+    ],
+    "feeds_ok": 3
+  }
+]

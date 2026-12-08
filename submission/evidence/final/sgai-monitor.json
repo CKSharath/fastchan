@@ -1,0 +1,15 @@
+{
+  "url": "http://127.0.0.1:3969/sgai/live.m3u8?session=qa-sgai&geo=IN&device=mobile",
+  "polls": 298,
+  "segments": 164,
+  "discontinuities": 25,
+  "cue_out": 5,
+  "cue_in": 5,
+  "interstitials": 5,
+  "ad_segments": 0,
+  "segment_fetch_ms_max": 40.8,
+  "bytes": 62349824,
+  "errors": [],
+  "error_count": 0,
+  "ok": true
+}

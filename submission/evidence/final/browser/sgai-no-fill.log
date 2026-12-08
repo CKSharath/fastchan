@@ -1,0 +1,16 @@
+9:28:14 AM #209 lecture/00020.ts EXT-X-DATERANGE EXT-X-CUE-IN
+9:28:10 AM #208 slate/00002.ts EXT-X-CUE-OUT-CONT
+9:28:06 AM #207 slate/00001.ts EXT-X-CUE-OUT-CONT
+9:28:06 AM error bufferSeekOverHole
+9:28:06 AM error bufferStalledError
+9:28:02 AM #206 slate/00000.ts EXT-X-DATERANGE EXT-X-DATERANGE EXT-X-CUE-OUT
+9:28:02 AM interstitial ended
+9:28:02 AM interstitial started ad-6
+9:28:02 AM #205 lecture/00019.ts 
+9:27:58 AM #204 lecture/00018.ts 
+9:27:54 AM #203 lecture/00017.ts 
+9:27:50 AM #202 lecture/00016.ts 
+9:27:46 AM #201 lecture/00015.ts 
+9:27:42 AM #200 lecture/00014.ts 
+9:27:42 AM load /sgai/live.m3u8?session=webxn5te2&geo=IN&device=mobile
+9:27:42 AM load /channel/live.m3u8

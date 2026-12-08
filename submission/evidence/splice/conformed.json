@@ -1,0 +1,94 @@
+{
+  "chrome": "158.0.8127.108",
+  "variant": "conformed",
+  "programme": "codecs101",
+  "resumed": true,
+  "events": [
+    {
+      "event": "fragment",
+      "time": 420.7999999523163,
+      "mediaTime": 12.187999,
+      "uri": "http://127.0.0.1:13155/media/codecs101/00002.ts",
+      "sequence": 114,
+      "cc": 31
+    },
+    {
+      "event": "playing",
+      "time": 445.39999997615814,
+      "mediaTime": 12.188331
+    },
+    {
+      "event": "fragment",
+      "time": 4389.899999976158,
+      "mediaTime": 16.092056,
+      "uri": "http://127.0.0.1:13155/media/codecs101/00003.ts",
+      "sequence": 115,
+      "cc": 31
+    },
+    {
+      "event": "fragment",
+      "time": 8489.699999928474,
+      "mediaTime": 20.192057,
+      "uri": "http://127.0.0.1:13155/media/codecs101/00004.ts",
+      "sequence": 116,
+      "cc": 31
+    },
+    {
+      "event": "fragment",
+      "time": 12389.600000023842,
+      "mediaTime": 24.09202,
+      "uri": "http://127.0.0.1:13155/media/codecs101/00005.ts",
+      "sequence": 117,
+      "cc": 31
+    },
+    {
+      "event": "fragment",
+      "time": 16490.699999928474,
+      "mediaTime": 28.193033,
+      "uri": "http://127.0.0.1:13155/media/codecs101/00006.ts",
+      "sequence": 118,
+      "cc": 31
+    },
+    {
+      "event": "fragment",
+      "time": 20390.100000023842,
+      "mediaTime": 32.092,
+      "uri": "http://127.0.0.1:13155/media/codecs101/00007.ts",
+      "sequence": 119,
+      "cc": 31
+    },
+    {
+      "event": "fragment",
+      "time": 22490.399999976158,
+      "mediaTime": 34.192758,
+      "uri": "http://127.0.0.1:13155/media/slate/00000.ts",
+      "sequence": 120,
+      "cc": 32
+    },
+    {
+      "event": "fragment",
+      "time": 26491,
+      "mediaTime": 38.19357,
+      "uri": "http://127.0.0.1:13155/media/slate/00001.ts",
+      "sequence": 121,
+      "cc": 33
+    },
+    {
+      "event": "fragment",
+      "time": 30490,
+      "mediaTime": 42.192226,
+      "uri": "http://127.0.0.1:13155/media/slate/00002.ts",
+      "sequence": 122,
+      "cc": 34
+    },
+    {
+      "event": "fragment",
+      "time": 34590.299999952316,
+      "mediaTime": 46.291045,
+      "uri": "http://127.0.0.1:13155/media/codecs101/00008.ts",
+      "sequence": 123,
+      "cc": 35
+    }
+  ],
+  "hls_log": "11:37:46 PM #123 codecs101/00008.ts EXT-X-DATERANGE EXT-X-CUE-IN\n11:37:41 PM #122 slate/00002.ts EXT-X-CUE-OUT-CONT\n11:37:37 PM #121 slate/00001.ts EXT-X-CUE-OUT-CONT\n11:37:33 PM #120 slate/00000.ts EXT-X-DATERANGE EXT-X-CUE-OUT\n11:37:31 PM #119 codecs101/00007.ts \n11:37:27 PM #118 codecs101/00006.ts \n11:37:23 PM #117 codecs101/00005.ts \n11:37:19 PM #116 codecs101/00004.ts \n11:37:15 PM #115 codecs101/00003.ts \n11:37:11 PM #114 codecs101/00002.ts \n11:37:11 PM load /channel/live.m3u8\n"
+}

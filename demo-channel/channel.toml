@@ -1,0 +1,71 @@
+# A FAST (free ad-supported streaming TV) channel. `fastchan prepare` after editing.
+[channel]
+name = "Campus FAST"
+id = "campus-fast"
+segment_duration = 4          # seconds; ad and break durations must be multiples of it
+window_segments = 6           # live playlist sliding window
+epoch = "2026-01-01T00:00:00Z" # channel clock origin (the loop restarts from here)
+
+[profile]                     # every asset is conformed to this, so splices are seamless
+width = 640
+height = 360
+fps = 25
+video_bitrate = "800k"
+audio_bitrate = "96k"
+
+[slate]                       # what the house feed shows during breaks (replaced by ads in SSAI)
+file = "assets/slate.mp4"
+
+[ads]
+default_break_duration = 16
+frequency_cap_per_hour = 2    # per viewer session and ad
+
+[[program]]
+id = "codecs101"
+title = "Codecs 101"
+description = "Why video compression works"
+genre = "Education"
+file = "assets/codecs101.mp4"
+breaks = "auto"               # detect black + silence; or a list like [30.0, 75.5]; or []
+break_duration = 16
+
+[[program]]
+id = "campus-news"
+title = "Campus News"
+description = "This week on campus"
+genre = "News"
+file = "assets/campus-news.mp4"
+breaks = [20.0]
+break_duration = 12
+
+[[program]]
+id = "robot-lab"
+title = "Robot Lab"
+description = "Inside the robotics lab"
+genre = "Science"
+file = "assets/robot-lab.mp4"
+breaks = "auto"
+
+[[ad]]
+id = "fest"
+advertiser = "College Fest 2027"
+file = "assets/ad_fest.mp4"
+targeting = { geo = ["IN"], device = [] }   # empty list = any
+weight = 3
+
+[[ad]]
+id = "canteen"
+advertiser = "North Canteen"
+file = "assets/ad_canteen.mp4"
+targeting = { geo = [], device = ["mobile"] }
+weight = 2
+
+[[ad]]
+id = "library"
+advertiser = "Central Library"
+file = "assets/ad_library.mp4"
+targeting = { geo = [], device = [] }
+weight = 1
+
+[schedule]
+order = ["codecs101", "campus-news", "robot-lab"]   # looped forever

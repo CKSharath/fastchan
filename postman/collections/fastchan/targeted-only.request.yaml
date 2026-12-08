@@ -1,0 +1,26 @@
+$kind: http-request
+name: targeted-only
+order: 4000
+method: GET
+url: '{{base_url}}/ads/decision?session=postman-us-tv&break=8897&duration=12&geo=US&device=tv'
+queryParams:
+  - key: session
+    value: 'postman-us-tv'
+  - key: break
+    value: '8897'
+  - key: duration
+    value: '12'
+  - key: geo
+    value: 'US'
+  - key: device
+    value: 'tv'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('targeted-only matches the demo contract', function () {
+        pm.response.to.have.status(200);
+        const body = pm.response.json();
+        pm.expect(body.pod).to.deep.equal(['library']);
+        pm.expect(body.durations).to.deep.equal([12]);
+      });

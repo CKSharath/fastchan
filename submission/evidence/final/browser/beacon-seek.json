@@ -1,0 +1,289 @@
+{
+  "browser": "158.0.8127.108",
+  "case": "beacon-seek",
+  "synthetic_clock_phase": true,
+  "errors": [],
+  "sessions": [
+    "webrzdae6"
+  ],
+  "asset_list_requests": [],
+  "asset_playlists": [],
+  "playing_events": [
+    {
+      "event": "seeking",
+      "time": 1796718487.259,
+      "mediaTime": 12.08,
+      "state": "idle",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718487.274,
+      "mediaTime": 12.08,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:4487/media/lecture/00014.ts"
+    },
+    {
+      "event": "seeked",
+      "time": 1796718487.274,
+      "mediaTime": 12.08,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "playing",
+      "time": 1796718487.281,
+      "mediaTime": 12.080504,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718491.314,
+      "mediaTime": 16.071366,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:4487/media/lecture/00015.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718495.315,
+      "mediaTime": 20.074039,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:4487/media/lecture/00016.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718499.314,
+      "mediaTime": 24.072598,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:4487/media/lecture/00017.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718503.314,
+      "mediaTime": 28.072435,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:4487/media/lecture/00018.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718507.315,
+      "mediaTime": 32.074209,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:4487/media/lecture/00019.ts"
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718507.814,
+      "mediaTime": 32.573158,
+      "state": "AD",
+      "fragment": "http://127.0.0.1:4487/ssai/ad/fest/00000.ts?s=webrzdae6&b=6&i=0&n=2"
+    },
+    {
+      "event": "seeking",
+      "time": 1796718507.824,
+      "mediaTime": 28.582945,
+      "state": "AD",
+      "fragment": null
+    },
+    {
+      "event": "waiting",
+      "time": 1796718507.824,
+      "mediaTime": 28.582945,
+      "state": "AD",
+      "fragment": null
+    },
+    {
+      "event": "FRAG_CHANGED",
+      "time": 1796718507.828,
+      "mediaTime": 28.583137,
+      "state": "programme",
+      "fragment": "http://127.0.0.1:4487/media/lecture/00018.ts"
+    },
+    {
+      "event": "seeked",
+      "time": 1796718507.828,
+      "mediaTime": 28.583344,
+      "state": "programme",
+      "fragment": null
+    },
+    {
+      "event": "playing",
+      "time": 1796718507.828,
+      "mediaTime": 28.583409,
+      "state": "programme",
+      "fragment": null
+    }
+  ],
+  "beacons": [
+    {
+      "time": 1796718499.698,
+      "session": "webrzdae6",
+      "break": 6,
+      "ad": "fest",
+      "event": "impression"
+    },
+    {
+      "time": 1796718503.698,
+      "session": "webrzdae6",
+      "break": 6,
+      "ad": "fest",
+      "event": "midpoint"
+    },
+    {
+      "time": 1796718503.698,
+      "session": "webrzdae6",
+      "break": 6,
+      "ad": "fest",
+      "event": "complete"
+    },
+    {
+      "time": 1796718507.698,
+      "session": "webrzdae6",
+      "break": 6,
+      "ad": "canteen",
+      "event": "impression"
+    },
+    {
+      "time": 1796718507.698,
+      "session": "webrzdae6",
+      "break": 6,
+      "ad": "canteen",
+      "event": "complete"
+    }
+  ],
+  "network": [
+    {
+      "url": "http://127.0.0.1:4487/",
+      "status": 200,
+      "wall_time": 1796718487.087582
+    },
+    {
+      "url": "http://127.0.0.1:4487/status",
+      "status": 200,
+      "wall_time": 1796718487.1474028
+    },
+    {
+      "url": "http://127.0.0.1:4487/channel/live.m3u8",
+      "status": 200,
+      "wall_time": 1796718487.1521251
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/live.m3u8?session=webrzdae6&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718487.216214
+    },
+    {
+      "url": "http://127.0.0.1:4487/media/lecture/00014.ts",
+      "status": 200,
+      "wall_time": 1796718487.2264068
+    },
+    {
+      "url": "http://127.0.0.1:4487/media/lecture/00015.ts",
+      "status": 200,
+      "wall_time": 1796718487.2638915
+    },
+    {
+      "url": "http://127.0.0.1:4487/media/lecture/00016.ts",
+      "status": 200,
+      "wall_time": 1796718487.2775085
+    },
+    {
+      "url": "http://127.0.0.1:4487/status",
+      "status": 200,
+      "wall_time": 1796718490.1358018
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/live.m3u8?session=webrzdae6&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718491.2158458
+    },
+    {
+      "url": "http://127.0.0.1:4487/media/lecture/00017.ts",
+      "status": 200,
+      "wall_time": 1796718491.2230842
+    },
+    {
+      "url": "http://127.0.0.1:4487/status",
+      "status": 200,
+      "wall_time": 1796718493.137908
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/live.m3u8?session=webrzdae6&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718495.2150896
+    },
+    {
+      "url": "http://127.0.0.1:4487/media/lecture/00018.ts",
+      "status": 200,
+      "wall_time": 1796718495.2193646
+    },
+    {
+      "url": "http://127.0.0.1:4487/media/lecture/00019.ts",
+      "status": 200,
+      "wall_time": 1796718495.225966
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/live.m3u8?session=webrzdae6&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718495.6915038
+    },
+    {
+      "url": "http://127.0.0.1:4487/status",
+      "status": 200,
+      "wall_time": 1796718496.1357527
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/live.m3u8?session=webrzdae6&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718497.6935291
+    },
+    {
+      "url": "http://127.0.0.1:4487/status",
+      "status": 200,
+      "wall_time": 1796718499.134625
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/live.m3u8?session=webrzdae6&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718499.6953683
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/ad/fest/00000.ts?s=webrzdae6&b=6&i=0&n=2",
+      "status": 200,
+      "wall_time": 1796718499.7013679
+    },
+    {
+      "url": "http://127.0.0.1:4487/status",
+      "status": 200,
+      "wall_time": 1796718502.1365497
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/live.m3u8?session=webrzdae6&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718503.6958385
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/ad/fest/00001.ts?s=webrzdae6&b=6&i=1&n=2",
+      "status": 200,
+      "wall_time": 1796718503.7057147
+    },
+    {
+      "url": "http://127.0.0.1:4487/status",
+      "status": 200,
+      "wall_time": 1796718505.1355698
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/live.m3u8?session=webrzdae6&geo=IN&device=mobile",
+      "status": 200,
+      "wall_time": 1796718507.6944249
+    },
+    {
+      "url": "http://127.0.0.1:4487/ssai/ad/canteen/00000.ts?s=webrzdae6&b=6&i=0&n=1",
+      "status": 200,
+      "wall_time": 1796718507.7008922
+    }
+  ],
+  "player_log": "9:28:27 AM #204 lecture/00018.ts \n9:28:27 AM #206 fest/00000.ts EXT-X-DATERANGE EXT-X-CUE-OUT\n9:28:27 AM #205 lecture/00019.ts \n9:28:23 AM #204 lecture/00018.ts \n9:28:19 AM #203 lecture/00017.ts \n9:28:15 AM #202 lecture/00016.ts \n9:28:11 AM #201 lecture/00015.ts \n9:28:07 AM #200 lecture/00014.ts \n9:28:07 AM load /ssai/live.m3u8?session=webrzdae6&geo=IN&device=mobile\n9:28:07 AM load /channel/live.m3u8\n",
+  "media_time": 28.593969
+}

@@ -1,0 +1,15 @@
+$kind: http-request
+name: house
+order: 1000
+method: GET
+url: '{{base_url}}/channel/live.m3u8'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('house matches the demo contract', function () {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.text()).to.match(/^#EXTM3U/);
+        pm.expect(pm.response.text()).to.include('#EXT-X-DISCONTINUITY-SEQUENCE:');
+        pm.expect(pm.response.headers.get('Cache-Control')).to.equal('no-cache');
+      });

@@ -1,0 +1,1 @@
+PASS: demo-2 XMLTV validated against the upstream DTD.

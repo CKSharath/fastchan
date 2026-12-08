@@ -1,0 +1,25 @@
+{
+  "exit_code": 1,
+  "saw_post_break_programme_request": true,
+  "media_requests": [
+    "/media/codecs101/00003.ts",
+    "/media/codecs101/00004.ts",
+    "/media/codecs101/00005.ts",
+    "/media/codecs101/00006.ts",
+    "/media/codecs101/00007.ts",
+    "/media/slate/00000.ts",
+    "/media/slate/00001.ts",
+    "/media/slate/00002.ts",
+    "/media/codecs101/00008.ts",
+    "/media/codecs101/00009.ts",
+    "/media/codecs101/00010.ts",
+    "/media/codecs101/00011.ts",
+    "/media/codecs101/00012.ts",
+    "/media/codecs101/00013.ts",
+    "/media/codecs101/00014.ts",
+    "/media/codecs101/00015.ts"
+  ],
+  "transport_discontinuity_lines": 22,
+  "audio_decoder_activations": 10,
+  "video_decoder_activations": 10
+}

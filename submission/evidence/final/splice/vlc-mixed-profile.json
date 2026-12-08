@@ -1,0 +1,27 @@
+{
+  "exit_code": 0,
+  "saw_post_break_programme_request": true,
+  "media_requests": [
+    "/media/lecture/00011.ts",
+    "/media/lecture/00012.ts",
+    "/media/lecture/00013.ts",
+    "/media/lecture/00014.ts",
+    "/media/lecture/00015.ts",
+    "/media/lecture/00016.ts",
+    "/media/lecture/00017.ts",
+    "/media/lecture/00018.ts",
+    "/media/lecture/00019.ts",
+    "/media/slate/00000.ts",
+    "/media/slate/00001.ts",
+    "/media/slate/00002.ts",
+    "/media/lecture/00020.ts",
+    "/media/lecture/00021.ts",
+    "/media/lecture/00022.ts",
+    "/media/lecture/00023.ts",
+    "/media/lecture/00024.ts",
+    "/media/lecture/00025.ts"
+  ],
+  "transport_discontinuity_lines": 33,
+  "audio_decoder_activations": 10,
+  "video_decoder_activations": 10
+}

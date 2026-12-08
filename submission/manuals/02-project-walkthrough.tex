@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\GuideName}{Complete Project Walkthrough}
+\input{manual-style.tex}
+\begin{document}
+\guidecover{Complete Project Walkthrough}{From the source MP4 to live playback and experiment results}{Architecture, experiments and assignment answers}{Follow the MITx lecture through preparation, the channel clock, a 12-second break and playback. The worked examples come from the final submission. The last two sections connect the grading milestones and the five assignment questions to code and evidence.}
+
+\section{What the project delivers}
+FAST stands for free ad-supported streaming television. A viewer joins a linear schedule at the current position. This Python origin loops a prepared library of three campus programmes against UTC time and publishes three HTTP Live Streaming (HLS) outputs and an XMLTV electronic programme guide (EPG). FFmpeg handles media conversion. Python builds the schedule, renders manifests, makes ad decisions and serves files. hls.js handles browser playback.
+
+\begin{center}
+\flowbox{27mm}{Source library}{Programmes,\\promos, slate}
+\flowarrow
+\flowbox{27mm}{Prepare}{Conform, segment,\\catalogue}
+\flowarrow
+\flowbox{27mm}{Schedule}{Loop, epoch,\\current position}
+\flowarrow
+\flowbox{27mm}{HTTP origin}{Live HLS, media,\\ad routes, XMLTV}
+\par\smallskip\small\textbf{Figure 1.} Media and schedule flow from checkout to origin.
+\end{center}
+
+\subsection{Two channels from one library}
+\begin{tabularx}{\linewidth}{P{42mm}Y Y}
+\toprule
+& \textbf{Campus FAST} & \textbf{After Class}\\
+\midrule
+Order & MITx lecture, interviews, robotics & Robotics, MITx lecture, interviews\\
+Channel ID & \code{campus-fast} & \code{campus-fast-after-class}\\
+Work directory & \code{.fastchan-team} & \code{.fastchan-team-2}\\
+Documented port & 8090 & 8091\\
+\bottomrule
+\end{tabularx}
+
+Each config gives its own data root for generated segments, ad log and catalogue, and each server creates an independent in-memory ad server. The two origins can run at once. They reuse source MP4s and both have 93 timeline segments and three breaks per 351.04-second loop. The order and channel ID alter each channel's current position and its guide. The coexistence check uses temporary test ports. The launch-ports capture checks the documented ports. \repo{campus-team/channel.toml}, \repo{campus-team/channel-2.toml}, \evidence{final-2/coexistence.json}, \evidence{final-2/launch-ports.json}
+
+\subsection{Part A and the choice of project}
+The submitted trend scan covers five topics and proposes one mini-project per topic. It pairs FAST automation with automated campus playout, CTV measurement with pause-ad exposure, sports latency with segment-cadence trials, discovery with catalogue tags, and mobile production with a multi-camera campus match. The team chose FAST because a common programme timeline makes ad delivery and cache behavior directly comparable across three outputs. The additional After Class channel covers the second-channel stretch goal. \repo{submission/TRENDS.md}, \repo{docs/ASSIGNMENT.md}
+
+\clearpage
+\section{From the MITx MP4 to a segment catalogue}
+\subsection{Read the config and choose the cut}
+\code{config.load()} resolves the TOML path, merges defaults and validates the schedule, IDs, break values and slot multiples. The config assigns ID \code{lecture} to \code{campus-team/assets/lecture.mp4} and gives it one editorial break near 76.5 seconds. The MP4 came from the credited MITx source. The team retained picture and audio and converted the container and codec profile for local use. The other programme cut values are 22.0 seconds for the interviews and 58.5 for the Baxter montage. The montage slot was chosen between trials and excluded from the natural-break labels. \repo{campus-team/assets/README.md}, \repo{submission/BREAK-LABELS.md}
+
+The alternate \code{breaks = "auto"} path runs FFmpeg \code{blackdetect} and \code{silencedetect}. \code{detect_breaks()} keeps midpoints of black and silent overlaps that pass duration, spacing and edge guards. The final channels use explicit times. The synthetic fixture supplies a black and silent gap for the auto path.
+
+\subsection{Conform and segment}
+\code{cli.cmd_prepare()} calls \code{media.prepare()}. For each programme, ad and slate, \code{media.conform()} uses FFmpeg to scale while preserving aspect ratio, pad to 640 by 360, set 25 fps and \code{yuv420p}, encode H.264 Main and produce AAC-LC stereo at 48 kHz. The encode fixes the GOP cadence and forces keyframes at frame-aligned nominal cuts and editorial cuts. FFmpeg segments this encoded output into MPEG-TS and writes a CSV of segment boundaries. Audio and video therefore agree on the delivery profile across splices. The per-asset time origins can still reset at boundaries.
+
+\code{prepare()} maps each programme break to the closest interior segment start within 0.25 seconds. Segment CSV timing on the lecture has a small initial encoder offset. Its 76.5-second instruction leads to \code{00020.ts} starting at 76.56 seconds in the catalogue. The 0.480-second fragment immediately before it is a consequence of the extra forced cut after the preceding regular cut. Programme segment durations come from CSV differences. Ads are padded or trimmed to a whole number of slots. FFprobe video stream durations establish exact ad and slate slot lengths so encoder delay in the first CSV entry does not lengthen a four-second slot to 4.08 seconds. Preparation checks each ad's slot count and that the slate can cover the longest break. \repo{fastchan/media.py}, \evidence{final/prepare.log}, \evidence{final/profiles.json}
+
+\begin{tabularx}{\linewidth}{Y r r P{45mm}}
+\toprule
+\textbf{Programme ID} & \textbf{Source slots} & \textbf{Seconds} & \textbf{Resume entry after break}\\
+\midrule
+\code{lecture} & 34 & 128.80 & 20 (\code{00020.ts})\\
+\code{campus-news} & 20 & 73.68 & 6 (\code{00006.ts})\\
+\code{club} & 30 & 112.56 & 15 (\code{00015.ts})\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Read the catalogue}
+\code{catalog.json} stores each asset's segment URI basename, local offset and duration, plus programme break indices and ad/slate durations. Prepared segment bytes live under \code{work_dir/media/}. On the main channel, preparation took 10.9 seconds in the submitted run. The two catalogues give the same media totals. \evidence{final/catalog.json}, \evidence{final/prepare.json}, \evidence{final-2/catalog.json}
+
+\clearpage
+\section{From the catalogue to the live window}
+\subsection{Build one loop, then map it onto time}
+\code{timeline.build()} expands each scheduled programme in order. When it reaches a recorded break index it inserts three four-second slate slots before the programme segment. A programme's first segment, every break slot and the first programme segment after a break have a discontinuity. The loop therefore has \(N=34+20+30+9=93\) segments, duration \(L=315.04+36=351.04\) seconds and \(D=3+9+3=15\) discontinuities. The builder stores the start offsets and preceding discontinuity counts of all segments. Each programme interval includes its own break.
+
+Let \(E\) be the configured epoch, \(g\) a global sequence number and \(g=qN+i\) for \(0\le i<N\). With \(S[i]\) the start offset inside the loop, \code{seg_at()} computes:
+\[
+  \operatorname{start}(g)=E+qL+S[i].
+\]
+\code{live_edge(now)} takes elapsed seconds since \(E\), divides by \(L\), and binary-searches the start offsets in the current loop. The edge index \(e\) is the currently airing segment. \code{window()} returns the completed segments from \(\max(0,e-W)\) through \(e-1\), where \(W=6\) in the final config. The playlist media sequence is its first index. Status uses the airing segment for \code{in_break} and reports \(e-1\) as \code{media_sequence_edge}. \repo{fastchan/timeline.py}, \repo{fastchan/server.py}
+
+\subsection{Read the fixed-clock capture}
+At \code{2026-01-01T00:13:02.740Z}, the main channel has completed two loops. Its current window is 201 through 206 and it is airing segment 207. With \(201=2\cdot93+15\), two loops contribute 30 discontinuities, and the lecture start contributes one before index 15. All feeds report media sequence 201, discontinuity sequence 31 and six segments. The first published segment is \code{/media/lecture/00015.ts} at 00:12:42.160 UTC. Global segment 206 carries the first break slot at 00:12:58.640 UTC.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{P{28mm}Y Y}
+\toprule
+\textbf{Sequence} & \textbf{Slot} & \textbf{Start (UTC)}\\
+\midrule
+201--204 & Lecture \code{00015.ts} through \code{00018.ts} & 00:12:42.160 through 00:12:54.160\\
+205 & Lecture \code{00019.ts}, 0.480 seconds & 00:12:58.160\\
+206--208 & Three break slots of 4 seconds each & 00:12:58.640, 00:13:02.640, 00:13:06.640\\
+209 & Resume lecture at \code{00020.ts} & 00:13:10.640\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\small\textbf{Figure 2.} The saved window ends at 206. The timeline gives the following slots.
+\end{center}
+
+The main lecture started at 00:11:42.080 UTC in that loop. Adding the catalogue's cut offset of 76.56 seconds gives 00:12:58.640 UTC, which is the cue-out PDT. The next programme starts at 00:14:02.880 UTC. The fixed-clock comparison found identical House text after restart with the same clock, while the origin opened a fresh SSAI session cache. \evidence{final/fixed-clock.json}, \evidence{final/snapshot-house.m3u8}
+
+\clearpage
+\section{One break on all three feeds}
+\begin{center}
+\begin{tabularx}{\linewidth}{P{24mm}Y Y}
+\toprule
+\textbf{Feed} & \textbf{Main playlist through the break} & \textbf{What the player does}\\
+\midrule
+House & Lecture \(\to\) shared slate \(\to\) lecture. SCTE-35 cue-out and cue-in describe the break. & Fetches the listed TS fragments and plays slate.\\
+SSAI & Lecture \(\to\) session-specific ad slots plus any slate \(\to\) lecture. Same numbering and cue timing. & Fetches a stitched linear sequence in a single live playlist.\\
+SGAI & Same primary media as House, plus a separate HLS Interstitial range. & Fetches an asset list and plays its VOD ad assets, then resumes the primary stream.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\small\textbf{Figure 3.} Break timing is shared. The three delivery paths choose media differently.
+\end{center}
+
+\subsection{House}
+\code{server.make_handler()} calls \code{hls.house()}. Each fragment gets a PDT, \code{EXTINF} and URI. The break starts with a named \code{EXT-X-DATERANGE} and \code{EXT-X-CUE-OUT}. Later slots carry \code{EXT-X-CUE-OUT-CONT}. The closing range and \code{EXT-X-CUE-IN} sit before the first resumed programme fragment. If the start slides out of the window, the active range is repeated with the original ID and start. The target duration is the maximum rounded segment duration, 4 here.
+
+\subsection{Server-side ad insertion (SSAI)}
+Without a session the SSAI route redirects to a new session URL. A request with a session invokes \code{hls.ssai()}, which resolves the first encountered slot's break ID, chooses or reuses the pod and substitutes its ad segment URIs by slot. Unfilled slots use slate. Break 6 starts at sequence 206. In the fixed capture the first SSAI fragment is \code{/ssai/ad/canteen/00000.ts?s=f2dc4a2c618f&b=6&i=0&n=1}. The corresponding House fragment is \code{/media/slate/00000.ts}. The window includes only the first slot of that break. \evidence{final/snapshot-house.m3u8}, \evidence{final/snapshot-ssai.m3u8}
+
+\subsection{Server-guided ad insertion (SGAI)}
+\code{hls.sgai()} keeps slate in the primary window. It adds \code{ad-6} of class \code{com.apple.hls.interstitial}, with duration and resume offset both 12 seconds, \code{CUE="ONCE"} and skip/jump restrictions. Its asset-list URL carries the break, duration, session, geo and device. The player fetches that JSON and plays the returned ad VOD playlists. An empty list leaves the slate. Both tested paths resumed the lecture. \evidence{final/snapshot-sgai.m3u8}, \evidence{final/browser/sgai-filled.json}, \evidence{final/browser/sgai-no-fill.json}
+
+\subsection{Browser and origin}
+\code{player.html} selects a feed, attaches hls.js to the video element with a three-segment live-sync target, logs playback events and polls status every three seconds. The manifest and media feed the browser's buffer. Status can run ahead of the displayed frame. \repo{fastchan/player.html}
+
+\clearpage
+\section{Targeting, frequency caps and delivery measurement}
+\subsection{Make and reuse one decision}
+\begin{tabularx}{\linewidth}{P{29mm}P{29mm}Y r}
+\toprule
+\textbf{Ad ID} & \textbf{Length} & \textbf{Targeting} & \textbf{Weight}\\
+\midrule
+\code{fest} & 8 s & Geo \texttt{IN} & 3\\
+\code{canteen} & 4 s & Device \texttt{mobile} & 2\\
+\code{library} & 12 s & Available for all geo and device values & 1\\
+\bottomrule
+\end{tabularx}
+
+\code{AdServer.session()} normalizes the geo and device when it creates a session. \code{eligible()} applies the allowed geo/device sets and counts selections for that ad in the past hour. The configured cap is two selections per ad, per session, per hour. A session with geo \texttt{US} and device \texttt{desktop} is initially eligible for the Library spot alone. A session with \texttt{IN} and \texttt{mobile} can fill 12 seconds with Library or with Fest plus Canteen. Weight guides the choice among eligible ads that fit the remaining time. It does not fix a universal pod order.
+
+\code{decide()} holds one lock for cache lookup, eligibility, weighted selection and writing session history. A pseudorandom generator seeded from the SHA-256 digest of session and break makes choices repeatable for the same eligible pool. A cached session/break decision keeps URLs stable across refreshes and counts selections only once per break. A new session starts with fresh history and the in-memory decisions reset on restart. The application stores beacon events as JSON Lines. The session cap relies on in-memory selections. \repo{fastchan/ads.py}
+
+\subsection{Count delivery events}
+For SSAI the ad route sends a successful media response before recording delivery beacons. The request URI encodes session \(s\), break \(b\), zero-based fragment index \(i\) and count \(n\). Index 0 maps to impression. Later indices compare \(i/n\) to crossed quartile thresholds, with at most one quartile event per fragment. A successful fetch of the last fragment additionally creates \texttt{complete}. A four-second one-fragment ad can therefore give impression and complete from one GET. An eight-second two-fragment ad can give impression, midpoint and complete. Recent repeats of the same session, break, ad and event are suppressed by the last-500-record check under lock. HEAD and failed segment responses produce zero delivery beacons. The beacons endpoint returns the last 200 records. \repo{fastchan/server.py}, \repo{tests/test_units.py}
+
+\begin{center}
+\flowbox{31mm}{Fetch}{Client receives\\an ad fragment}
+\flowarrow
+\flowbox{31mm}{Buffer}{Client may have\\several slots ready}
+\flowarrow
+\flowbox{33mm}{Present}{Playback clock\\reaches the ad}
+\par\smallskip\small\textbf{Figure 4.} The SSAI beacon is attached to a successful fetch. Presentation can follow later.
+\end{center}
+
+\subsection{Interpret ad delivery accurately}
+The origin can verify delivery of bytes. The browser can pause, seek away or reload after prefetching those bytes. The submitted mid-ad scenario paused 1.508 seconds into the first playing ad fragment and reached one ad fragment in its playback trace. The origin recorded two completed ads by the end of the run. Player-side interstitial events can anchor measurement to observed playback transitions. This prototype's SGAI player logs events for analysis and has no production viewability or measured billing pipeline. \evidence{final/browser/beacon-stop.json}, \repo{submission/REPORT.md}
+
+\clearpage
+\section{Guide, monitoring and cache behavior}
+\subsection{XMLTV}
+\code{epg.listings()} queries \code{Timeline.program_at()} for the interval containing the start time, appends the title, start/stop, description and genre, and advances to just after the interval's end. \code{xmltv()} emits a channel ID, display name and each programme listing, with UTC timestamps and escaped XML attributes and text. The same schedule powers both HLS and XMLTV. The HTTP guide starts one hour in the past; the CLI starts at the current time. The saved three-hour guides validated against the original XMLTV DTD and 93 listings per channel matched the expected timeline. The test count is guide entries, independently of the 93 media fragments per loop. \repo{fastchan/epg.py}, \evidence{final/epg-timeline.txt}, \evidence{final-2/epg-timeline.txt}
+
+\subsection{Monitoring and recording}
+\code{monitor.parse()} extracts sequence counts, discontinuities, cues and segment timing. \code{monitor()} repeatedly fetches a live playlist and checks monotonic media sequence, stable URI paths per sequence, disappearing discontinuities, continuity of PDT within 50 ms, positive \code{EXTINF}, rounded duration against the target, stalls and TS sync bytes when fetching is enabled. Every live fragment needs a valid PDT. The report counts unique interstitial IDs. The CLI exits 0 on success and 3 on failures. A monitor verifies transport and timing invariants. Browser playback traces and media probes cover different observations.
+
+\begin{tabularx}{\linewidth}{Y l r c r r}
+\toprule
+\textbf{Channel} & \textbf{Feed} & \textbf{Segments} & \textbf{Out/In} & \textbf{Ad TS} & \textbf{SGAI IDs}\\
+\midrule
+Campus FAST & House & 164 & 5/5 & 0 & 0\\
+& SSAI & 164 & 5/5 & 12 & 0\\
+& SGAI & 164 & 5/5 & 0 & 5\\
+After Class & House & 165 & 6/5 & 0 & 0\\
+& SSAI & 165 & 6/5 & 12 & 0\\
+& SGAI & 165 & 6/5 & 0 & 6\\
+\bottomrule
+\end{tabularx}
+
+All six 600-second monitor runs reported zero errors. An observation can end before the last cue-in reaches the completed window. \code{fastchan record} uses FFmpeg stream copy. It corrects timestamp jumps larger than 0.5 seconds before applying the output duration limit. The two saved SSAI files measured 30.064 seconds and 30.067 seconds. \repo{submission/REPORT.md}, \evidence{final/record.json}, \evidence{final-2/record.json}
+
+\subsection{Cache policy and viewer isolation}
+Shared media URLs map to prepared bytes that can be reused by viewers. Live playlists are served with \code{Cache-Control: no-cache}. SSAI ad segments carry per-session IDs and bypass shared caching in the experiment. SGAI ad decisions can in principle move entirely to an asset-list request while everyone reads one primary playlist. In the submitted implementation, SGAI embeds the viewer-specific asset-list URL in the primary playlist. The Nginx run below therefore measures an origin request for each playlist poll. \repo{fastchan/server.py}, \evidence{final/cache/summary.json}
+
+\clearpage
+\section{Five experiments and what they measured}
+\subsection{Splice quality}
+The conformed control used the normal 640 by 360, 25 fps, 48 kHz profile throughout. The variant changed the MITx programme to 480 by 270, 30 fps, 44.1 kHz while preserving the break and timeline. Chrome reported programme, slate and programme in both runs with no HLS errors. Headless VLC initialized both decoders and fetched post-break fragments, with 21 transport discontinuity log lines for the control and 33 for the mixed profile. The control process returned code 1 after the monitored playback. A separate 45-second LibVLC run sampled counters twice per second, stopped cleanly, and reported zero lost audio buffers and pictures in both profiles. The tests measured decoder, fragment and counter behavior. Audible dropouts and visual A/V sync were outside that measurement. Safari and a smart TV were unavailable. \evidence{final/splice/conformed.json}, \evidence{final/splice/mixed-profile.json}, \evidence{final/splice/vlc-counters-conformed.json}, \evidence{final/splice/vlc-counters-mixed-profile.json}
+
+\subsection{Natural-break detection}
+Independent visual labels define two lecture handoffs and four student-interview transitions. The robotics montage has zero natural labels. Its editorial slot remains in the schedule. The evaluation matched each detection to one unused label within \(\pm1\) second. Here \(P=\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})\) and \(R=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})\).
+
+\begin{tabularx}{\linewidth}{Y r r r r r}
+\toprule
+\textbf{Detector} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{Precision} & \textbf{Recall}\\
+\midrule
+Black and silence, defaults & 0 & 0 & 6 & Undefined & 0\%\\
+Black and silence, tuned & 0 & 0 & 6 & Undefined & 0\%\\
+PySceneDetect, threshold 27 & 2 & 40 & 4 & 4.8\% & 33.3\%\\
+\bottomrule
+\end{tabularx}
+
+Tuning used a 0.25-second minimum gap, 0.15 pixel threshold and \(-40\) dB silence setting. Undefined precision results from zero predictions. PySceneDetect found both lecture handoffs and also detected many ordinary shot cuts. All methods missed the interview crossfades. The result supports choosing reliable editorial slots for this library. \repo{submission/BREAK-LABELS.md}, \evidence{final/break-detection/break-detection.json}
+
+\subsection{SSAI beacon accuracy}
+\begin{tabularx}{\linewidth}{Y r P{28mm} r r r r r}
+\toprule
+\textbf{Action} & \textbf{Sessions} & \textbf{Ad fragments reached} & \textbf{Imp.} & \textbf{25\%} & \textbf{50\%} & \textbf{75\%} & \textbf{Complete}\\
+\midrule
+Full play & 1 & 3 & 2 & 0 & 1 & 0 & 2\\
+Stop in ad & 1 & 1 & 2 & 0 & 1 & 0 & 2\\
+Seek back & 1 & 1 & 2 & 0 & 1 & 0 & 2\\
+Reload & 2 & 1 before reload & 4 & 0 & 1 & 0 & 3\\
+\bottomrule
+\end{tabularx}
+
+The ad fragments reached are from browser trace events. The other columns are origin delivery beacons. Seek retained the session. Reload created a second session. Coarse fragments skip intermediate quartiles and prefetch can record completion even when playback stops mid-ad. \evidence{final/browser/beacon-play.json}, \evidence{final/browser/beacon-seek.json}, \evidence{final/browser/beacon-reload.json}
+
+\clearpage
+\subsection{Nginx caching}
+The experiment started from a clean cache per feed. Fifty viewers polled every two seconds for 24 seconds with distinct sessions and fetched new fragments. Nginx used the full request URI in the cache key and honored origin headers.
+
+\begin{tabularx}{\linewidth}{Y r r r}
+\toprule
+\textbf{Feed} & \textbf{Playlist origin} & \textbf{Shared media origin/total} & \textbf{Shared hit rate}\\
+\midrule
+House & 600 & 13 / 650 & 98.0\%\\
+SSAI & 600 & 10 / 500 & 98.0\%\\
+SGAI & 600 & 19 / 800 & 97.6\%\\
+\bottomrule
+\end{tabularx}
+
+For House, \(1-13/650=98.0\%\). All 150 private SSAI fragment requests, all 50 SGAI asset-list requests and all 92 SGAI ad-playlist requests reached the origin. These are counts from this proxy setup, window and viewer workload. \evidence{final/cache/summary.json}
+
+\subsection{Latency and window size}
+The experiment re-prepared the library at 2, 4 and 6 seconds per target segment, used windows of 4 and 6 slots, kept the 12-second break, and ran three fresh Chrome sessions per setting (18 total). Startup measures the wall time from the first playlist request to the first \texttt{playing} event. Live latency measures wall clock minus the programme time on the first presented frame, using the PDT mapping. These are localhost tests with a three-segment live-sync target.
+\begin{tabularx}{\linewidth}{Y P{45mm} P{53mm}}
+\toprule
+\textbf{Segment \(\times\) window} & \textbf{Startup, median (range), ms} & \textbf{Latency, median (range), s}\\
+\midrule
+2 s \(\times\) 4 & 428 (362--658) & 6.84 (6.58--7.72)\\
+2 s \(\times\) 6 & 302 (288--310) & 7.19 (6.44--7.85)\\
+4 s \(\times\) 4 & 270 (246--273) & 13.00 (12.39--13.57)\\
+4 s \(\times\) 6 & 243 (242--246) & 15.05 (14.52--15.60)\\
+6 s \(\times\) 4 & 265 (249--267) & 20.53 (19.98--21.08)\\
+6 s \(\times\) 6 & 256 (235--256) & 22.67 (22.09--23.23)\\
+\bottomrule
+\end{tabularx}
+
+At both window lengths, shorter segments reduced live latency in the recorded sample. The 2-second, four-slot trial had the highest startup median and widest startup range. The experiments measured local browser behavior. Network and device conditions can change these values. \evidence{final/latency/latency-trials.csv}
+
+\subsection{What to show for browser evidence}
+The filled WebM shows the lecture, orange Fest ad and green Canteen ad. It ends around the return to primary playback. Its event trace records the interstitial ending, a brief slate transition and lecture fragment \code{00020.ts}. The no-fill WebM shows slate and the lecture again. Its trace records the recoverable stall and seek-over-hole. Use the monitor for playlist checks and the traces for the playback sequence. \evidence{final/browser/sgai-filled.webm}, \evidence{final/browser/sgai-filled.json}, \evidence{final/browser/sgai-no-fill.webm}, \evidence{final/browser/sgai-no-fill.json}
+
+\clearpage
+\section{The five assignment answers}
+\subsection{Why conform the assets? What does discontinuity do?}
+Common dimensions and H.264 profile let players keep compatible decode and output surfaces. Common frame rate gives predictable timing and cadence. Common audio sample rate and stereo layout keep AAC decode and output format consistent. \code{EXT-X-DISCONTINUITY} tells the player to establish new demux, timestamp and potentially decoder state at a boundary. Conformance controls media compatibility. The tag signals timing and stream boundaries that remain even with a uniform profile. \href{https://datatracker.ietf.org/doc/html/rfc8216#section-4.3.2.3}{RFC 8216, section 4.3.2.3}
+
+\subsection{How is the discontinuity sequence derived?}
+Let \(D\) be the total number of tagged segments per loop and \(\mathrm{prefix}[i]\) count tagged segments strictly before local index \(i\). For first visible global segment \(g=qN+i\),
+\[
+  \mathrm{DISCONTINUITY\mbox{-}SEQUENCE}
+  =\left\lfloor \frac{g}{N}\right\rfloor D+\mathrm{prefix}[g\bmod N].
+\]
+The header excludes a discontinuity directly before segment \(g\). That tag stays beside the segment. Every break slot gets a discontinuity so differently placed ad boundaries and slate substitutions cannot change the count between sessions. In the fixed capture, \(g=201\), \(N=93\), \(D=15\) and \(\mathrm{prefix}[15]=1\), yielding 31. \repo{fastchan/timeline.py}, \evidence{final/fixed-clock.json}
+
+\subsection{How do you read the SCTE35-OUT by hand?}
+The cue describes a scheduled, programme-wide out-of-network splice. Bits are numbered starting at zero, most significant bit first. The sample is 40 bytes. \evidence{final/snapshot-house.m3u8}
+\begin{commands}
+FC 30 25 00 00 00 00 00 00 00 FF F0 14 05 00 00 00 06 7F EF
+FF CD 0C 5C A0 FE 00 10 7A C0 00 01 00 00 00 00 F7 63 23 1D
+\end{commands}
+\begin{tabularx}{\linewidth}{P{21mm}P{58mm}Y}
+\toprule
+\textbf{Bits} & \textbf{Read from the section} & \textbf{Interpretation}\\
+\midrule
+0--7 & \code{11111100} & Table ID \code{0xFC}.\\
+8--23 & \code{0|0|11|000000100101} & Syntax and private flags zero, SAP type 3, 37 bytes after the first three.\\
+24--31 & \code{00000000} & Protocol version 0.\\
+32--71 & \code{0} + 6 zero bits + 33 zero bits & Clear encryption flag, algorithm 0, PTS adjustment 0.\\
+72--79 & \code{0x00} & Control-word index 0.\\
+80--111 & \code{0xFFF|0x014|0x05} & Tier, 20-byte command length, command type \code{splice_insert}.\\
+112--151 & \code{0x00000006|0|1111111} & Event 6, cancel clear, seven reserved bits.\\
+152--159 & \code{1|1|1|0|1|111} & Out-of-network, programme splice, duration present, timed splice, compliance flag set, then reserved.\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\begin{tabularx}{\linewidth}{P{21mm}P{58mm}Y}
+\toprule
+\textbf{Bits} & \textbf{Read from the section} & \textbf{Interpretation (continued)}\\
+\midrule
+160--199 & \code{1|111111|0x1CD0C5CA0} & Time specified, six reserved bits, 33-bit PTS of 7,735,106,720 ticks.\\
+200--239 & \code{1|111111|0x000107AC0} & Auto-return, six reserved bits, 1,080,000 ticks of break duration.\\
+240--271 & \code{0x0001|0x00|0x00} & Unique programme ID 1, avail number 0, expected avails 0.\\
+272--287 & \code{0x0000} & Empty descriptor loop.\\
+288--319 & \code{0xF763231D} & CRC-32/MPEG-2.\\
+\bottomrule
+\end{tabularx}
+
+The cue PTS is computed by rounding Unix time in seconds times 90,000 and taking the result modulo \(2^{33}\). The captured value is 85,945.630222 seconds on that wrapping clock. The duration is \(1,080,000/90,000=12\) seconds. For CRC-32/MPEG-2, initialize to \code{0xFFFFFFFF}, XOR each of the first 36 bytes into the high byte, shift left eight times per byte, XOR polynomial \code{0x04C11DB7} when the pre-shift high bit is set and keep 32 bits. No reflected input or final XOR is used. The result \code{0xF763231D} matches the transmitted CRC. Comparing the complete section's CRC to zero gives the equivalent validation. The parser also has fixtures for three public cues. \repo{fastchan/scte35.py}, \repo{tests/test_units.py}, \evidence{final/fixed-clock.json}
+
+\begin{commands}
+python -m fastchan scte35 decode 0xFC302500000000000000FFF01405000000067FEFFFCD0C5CA0FE00107AC0000100000000F763231D
+\end{commands}
+
+\subsection{Which cue signalling lives in the HLS RFC?}
+\code{EXT-X-CUE-OUT}, \code{EXT-X-CUE-OUT-CONT} and \code{EXT-X-CUE-IN} are industry conventions for boundaries and progress. \code{EXT-X-DATERANGE} is defined in RFC 8216. It gives the event a stable ID on the PDT clock and carries \code{SCTE35-OUT} and \code{SCTE35-IN} data. The project emits both forms and retains an active range as its first fragment leaves the playlist. The closing range preserves the original start and gives the actual elapsed duration. \href{https://datatracker.ietf.org/doc/html/rfc8216#section-4.3.2.7}{RFC 8216, section 4.3.2.7}
+
+\subsection{How do SSAI and SGAI affect caching?}
+An SSAI manifest substitutes session-specific ad URIs and encoding a pod for one session makes it unsafe to share with another. SGAI can serve a shared primary manifest if the interstitial's separate asset-list request handles session binding. In this build the main SGAI manifest embeds viewer query parameters and all three live playlists use \code{no-cache}. The cache experiment measured 600 origin playlist requests per feed and over 97\% shared media hits. \evidence{final/cache/summary.json}, \repo{submission/ANSWERS.md}
+
+\clearpage
+\section{Assignment milestones and evidence}
+\begin{tabularx}{\linewidth}{P{16mm}P{54mm}Y}
+\toprule
+\textbf{Item} & \textbf{What was delivered} & \textbf{Where to verify it}\\
+\midrule
+Part A & Five current media trends, five mini-project ideas and a FAST rationale. & \repo{submission/TRENDS.md}\\
+M1 & SCTE-35 encoding, decoding and CRC, including three public fixtures. & \repo{tests/test_units.py}, \evidence{final/fixed-clock.json}\\
+M2 & Common profile, real-content cut study and prepared catalogue. & \evidence{final/profiles.json}, \evidence{final/catalog.json}, \evidence{final/break-detection/break-detection.json}\\
+M3 & House live monitor and playback evidence from Chrome and VLC tests. & \evidence{final/house-monitor.json}, \evidence{final/browser/house.json}, \evidence{final/splice/vlc-conformed.json}\\
+M4 & Decisions, targeting, frequency cap, SSAI and delivery beacons. & \evidence{final/beacons.jsonl}, \evidence{final/browser/beacon-stop.json}, \evidence{final/record.json}\\
+M5 & SGAI interstitial with filled and empty asset-list cases. & \evidence{final/browser/sgai-filled.webm}, \evidence{final/browser/sgai-no-fill.webm}\\
+M6 & XMLTV guides plus DTD and schedule comparisons. & \evidence{final/epg-dtd-validation.txt}, \evidence{final-2/epg-timeline.txt}\\
+M7 & All five experiments and written assignment answers. & \repo{submission/REPORT.md}, \repo{submission/ANSWERS.md}\\
+Stretch & Independent After Class origin, same assets, reordered contents. & \evidence{final-2/coexistence.json}, \evidence{final-2/launch-ports.json}\\
+\bottomrule
+\end{tabularx}
+
+The saved regression suite reports 19 passed, including Python 3.11 coverage. The project also records six successful Postman smoke assertions. For setup commands use the User Manual. For function call chains and the full evidence and media index, use the File-by-File Guide and Mentor Q\&A. \evidence{final/tests.txt}, \evidence{postman/run.txt}, \repo{submission/README.md}
+\end{document}

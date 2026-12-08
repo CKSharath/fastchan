@@ -1,0 +1,17 @@
+$kind: http-request
+name: xmltv
+order: 6000
+method: GET
+url: '{{base_url}}/epg.xml?hours=3'
+queryParams:
+  - key: hours
+    value: '3'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('xmltv matches the demo contract', function () {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.headers.get('Content-Type')).to.include('application/xml');
+        pm.expect(pm.response.text()).to.include('<programme start=');
+      });
