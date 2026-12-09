@@ -439,6 +439,7 @@ function setState(text, ad) {
   st.textContent = text;
   st.className = 'chip' + (ad ? ' ad' : /^break/.test(text) ? ' brk' : '');
   stage.classList.toggle('in-ad', inAd);
+  const bc = $('#brk'); bc.hidden = !(inAd || /^break/.test(text)); bc.textContent = inAd ? 'Ad break' : 'Break';
   tick();
 }
 function start() {
@@ -451,7 +452,9 @@ function start() {
     const tl = (d.frag.tagList || []).filter(t => /CUE|DATERANGE|DISCONTINUITY/.test(t[0]));
     const names = tl.map(t => t[0]);
     const ad = /\/ssai\/ad\//.test(d.frag.url);
-    setState(ad ? 'AD' : (names.some(t => t.startsWith('EXT-X-CUE-OUT')) ? 'break (slate)' : 'programme'), ad);
+    // SGAI: the interstitial layer decides (syncSgaiState); slate segments are never shown to the viewer
+    if (mode !== 'sgai') setState(ad ? 'AD' : (names.some(t => t.startsWith('EXT-X-CUE-OUT')) ? 'break (slate)' : 'programme'), ad);
+    else if (!inAd) setState('programme', false);
     const chips = tl.map(t => [t[0].replace(/^EXT-X-/, ''), tagKind(t[0], String(t[1] || ''))]);
     const detail = tl.filter(t => t[1]).map(t => t[0].replace(/^EXT-X-/, '') + ': ' + t[1]).join('\n');
     const first = chips.find(c => c[1] !== 'disc') || chips[0];
@@ -461,8 +464,8 @@ function start() {
     try { log('asset list loaded: ' + ((d.assetListResponse && d.assetListResponse.ASSETS) || []).map(a => String(a.URI).split('/').pop().split('?')[0]).join(', '), 'mk sgai'); } catch (_) {}
   });
   if (E.INTERSTITIAL_STARTED) {
-    hls.on(E.INTERSTITIAL_STARTED, (_, d) => { setState('AD (interstitial)', true); log('interstitial started ' + (d.event && d.event.identifier), 'mk sgai'); });
-    hls.on(E.INTERSTITIAL_ENDED, () => { setState('programme', false); log('interstitial ended', 'mk sgai'); });
+    hls.on(E.INTERSTITIAL_STARTED, (_, d) => { log('interstitial started ' + (d.event && d.event.identifier), 'mk sgai'); });
+    hls.on(E.INTERSTITIAL_ENDED, () => { log('interstitial ended', 'mk sgai'); });
   }
   if (E.INTERSTITIAL_ASSET_STARTED) hls.on(E.INTERSTITIAL_ASSET_STARTED, (_, d) =>
     log('interstitial asset started ' + String((d.asset && d.asset.identifier) || '').split('/').pop().split('?')[0], 'mk sgai'));
@@ -528,7 +531,16 @@ v.addEventListener('dblclick', () => { clearTimeout(clickT); toggleFs(); });
 
 /* ---------- UI refresh ---------- */
 const setIcon = (btn, id) => { const u = btn.querySelector('use'); if (u.getAttribute('href') !== '#' + id) u.setAttribute('href', '#' + id); };
+// SGAI: 'ad playing' is read from the player itself, so the badge can never get stuck or run ahead
+function syncSgaiState() {
+  if (mode !== 'sgai' || !hls) return;
+  const im = hls.interstitialsManager;
+  const ad = !!(im && (im.playingAsset || (im.playingItem && im.playingItem.event)));
+  if (ad !== inAd) setState(ad ? 'AD (interstitial)' : 'programme', ad);
+}
 function tick() {
+  syncSgaiState();
+  updateNp();
   setIcon($('#btnPlay'), v.paused ? 'i-play' : 'i-pause');
   const behind = $('#behind'), liveBtn = $('#btnLive'), adT = $('#adTimer');
   adT.hidden = !inAd;
@@ -637,19 +649,45 @@ document.addEventListener('keydown', (e) => {
 /* ---------- programme info ---------- */
 const clk = () => { $('#clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
 setInterval(clk, 1000); clk();
-const hm = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-async function np() {
+const hm = (t) => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+// Now / Next follow the picture: playback position (PROGRAM-DATE-TIME) looked up in the EPG,
+// not the server's live edge, which runs several seconds ahead of what the viewer sees.
+let epg = [], epgAt = 0, lastPlay = Date.now(), npKey = '';
+const xt = (s) => { const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)/.exec(s || ''); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : NaN; };
+async function loadEpg() {
+  epgAt = Date.now();
+  try {
+    const x = new DOMParser().parseFromString(await (await fetch('/epg.xml?hours=2')).text(), 'application/xml');
+    epg = [...x.querySelectorAll('programme')].map(p => ({ start: xt(p.getAttribute('start')), stop: xt(p.getAttribute('stop')),
+      title: (p.querySelector('title') || {}).textContent || '' })).filter(p => isFinite(p.start)).sort((a, b) => a.start - b.start);
+    npKey = '';
+  } catch (_) {}
+}
+function screenTime() {   // wall-clock time of the frame on screen; frozen while an SGAI ad plays
+  const d = hls && hls.playingDate;
+  if (d && isFinite(+d)) lastPlay = +d;
+  return lastPlay;
+}
+function updateNp() {
+  if (!epg.length) return;
+  const t = screenTime();
+  let i = -1; for (let k = 0; k < epg.length; k++) { if (epg[k].start <= t) i = k; else break; }
+  if (i < 0) return;
+  const cur = epg[i], nxt = epg[i + 1];
+  if (!nxt && Date.now() - epgAt > 15000) loadEpg();      // reached the end of the loaded guide
+  const key = cur.start + '|' + (nxt ? nxt.start : '');
+  if (key === npKey) return; npKey = key;
+  $('#np').textContent = cur.title;
+  $('#npTime').textContent = hm(cur.start) + ' \u2013 ' + hm(cur.stop);
+  $('#npNext').textContent = nxt ? hm(nxt.start) + '  \u00b7  ' + nxt.title : '\u2014';
+}
+async function loadChannel() {
   try {
     const s = await (await fetch('/status')).json();
     if (s.channel) { $('#chName').textContent = s.channel; $('#splashName').textContent = s.channel; document.title = s.channel; }
-    const cur = s.next && s.next[0], nxt = s.next && s.next[1];
-    $('#np').textContent = cur ? cur.title : s.program;
-    $('#npTime').textContent = hm(s.program_start) + ' \u2013 ' + hm(s.program_end);
-    $('#npNext').textContent = nxt ? hm(nxt.start) + '  \u00b7  ' + nxt.title : '\u2014';
-    $('#brk').hidden = !s.in_break;
   } catch (_) {}
 }
-setInterval(np, 3000); np(); start();
+setInterval(loadEpg, 300000); loadEpg(); loadChannel(); start();
 </script>
 </body>
 </html>
