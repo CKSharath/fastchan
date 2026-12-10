@@ -76,6 +76,9 @@ class AdServer:
                 ad = rnd.choices(fits, weights=[float(a.get("weight", 1)) for a in fits])[0]
                 pod.append(ad["id"])
                 left -= self.cat["ads"][ad["id"]]["duration"]
+            # optional `position` in channel.toml fixes the play order inside the break (stable sort:
+            # ads without it keep the random order, so existing channels behave exactly as before)
+            pod.sort(key=lambda aid: float(self.ads[aid].get("position", 0)))
             s.decisions[break_id] = pod
             s.plays.extend((now, aid) for aid in pod)
             return pod
