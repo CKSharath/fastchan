@@ -93,10 +93,12 @@ def build(ch: Channel, cat: dict) -> Timeline:
         prog = cat["programs"][pid]
         p_start = t
         bset = set(prog["break_before_segment"])
-        bdur = prog["break_duration"]
-        nb = int(round(bdur / ch.seg))
+        bpos = {seg_i: k for k, seg_i in enumerate(prog["break_before_segment"])}
+        bd = prog["break_duration"]
         for i, s in enumerate(prog["segments"]):
             if i in bset:
+                bdur = bd[bpos[i]] if isinstance(bd, list) else bd
+                nb = int(round(bdur / ch.seg))
                 for k in range(nb):
                     sl = slate[k % len(slate)]
                     segs.append(Seg("slate", f"/media/slate/{sl['uri']}", sl["duration"], disc=True, program=pid,

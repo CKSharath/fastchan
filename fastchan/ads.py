@@ -57,6 +57,29 @@ class AdServer:
             out.append(a)
         return out
 
+    def _recent_counts(self, s: Session, now: float) -> dict[str, int]:
+        counts: dict[str, int] = {}
+        for ts, aid in s.plays:
+            if now - ts < 3600:
+                counts[aid] = counts.get(aid, 0) + 1
+        return counts
+
+    def _best_fill(self, pool: list[dict], left: float, used: frozenset[str],
+                   memo: dict[tuple[float, frozenset[str]], float]) -> float:
+        key = (round(left, 3), used)
+        if key in memo:
+            return memo[key]
+        best = 0.0
+        for a in pool:
+            aid = a["id"]
+            if aid in used:
+                continue
+            d = float(self.cat["ads"][aid]["duration"])
+            if d <= left + 1e-6:
+                best = max(best, d + self._best_fill(pool, left - d, used | {aid}, memo))
+        memo[key] = best
+        return best
+
     def decide(self, s: Session, break_id: int, duration: float, now: float | None = None) -> list[str]:
         """Fill `duration` seconds with ads (each a multiple of the segment duration); remainder = slate ("")."""
         if now is None:
@@ -69,12 +92,26 @@ class AdServer:
             pod: list[str] = []
             left = duration
             pool = self.eligible(s, now)
+            counts = self._recent_counts(s, now)
+            memo: dict[tuple[float, frozenset[str]], float] = {}
+            used: frozenset[str] = frozenset()
             while pool:
-                fits = [a for a in pool if self.cat["ads"][a["id"]]["duration"] <= left + 1e-6 and a["id"] not in pod]
+                fits = [a for a in pool if self.cat["ads"][a["id"]]["duration"] <= left + 1e-6 and a["id"] not in used]
                 if not fits:
                     break
-                ad = rnd.choices(fits, weights=[float(a.get("weight", 1)) for a in fits])[0]
+                if len(pool) <= 12:
+                    target = self._best_fill(pool, left, used, memo)
+                    fits = [
+                        a for a in fits
+                        if abs(self.cat["ads"][a["id"]]["duration"]
+                               + self._best_fill(pool, left - self.cat["ads"][a["id"]]["duration"], used | {a["id"]}, memo)
+                               - target) <= 1e-6
+                    ]
+                min_plays = min(counts.get(a["id"], 0) for a in fits)
+                least_played = [a for a in fits if counts.get(a["id"], 0) == min_plays]
+                ad = rnd.choices(least_played, weights=[float(a.get("weight", 1)) for a in least_played])[0]
                 pod.append(ad["id"])
+                used = used | {ad["id"]}
                 left -= self.cat["ads"][ad["id"]]["duration"]
             # optional `position` in channel.toml fixes the play order inside the break (stable sort:
             # ads without it keep the random order, so existing channels behave exactly as before)

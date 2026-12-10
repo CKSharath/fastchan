@@ -17,70 +17,67 @@ audio_bitrate = "96k"
 file = "assets/slate.mp4"
 
 [ads]
-default_break_duration = 28   # every break = 4 s colour ad + 4 s colour ad + 20 s Amagi ad
+default_break_duration = 4
 frequency_cap_per_hour = 100  # per viewer session and ad. Real channels use ~2; raised here so the demo ads never get capped out
 
 [[program]]
-id = "codecs101"
-title = "Codecs 101"
-description = "Why video compression works"
+id = "lecture"
+title = "MITx Circuits and Electronics"
+description = "Meet the faculty and see what the introductory MITx circuits course covers."
 genre = "Education"
-file = "assets/codecs101.mp4"
-breaks = "auto"               # detect black + silence; or a list like [30.0, 75.5]; or []
+file = "assets/lecture.mp4"
+breaks = [36.0, 88.0]
+break_duration = [4, 20]
 
 [[program]]
 id = "campus-news"
-title = "Campus News"
-description = "This week on campus"
+title = "American University Students Talk About Wikipedia"
+description = "Students share their experiences with Wikipedia in a series of short interviews."
 genre = "News"
 file = "assets/campus-news.mp4"
-breaks = [20.0]
+breaks = [24.0, 50.0]
+break_duration = [4, 4]
 
 [[program]]
-id = "robot-lab"
-title = "Robot Lab"
-description = "Inside the robotics lab"
+id = "club"
+title = "University of Leeds Baxter Robot Demonstration"
+description = "Baxter manipulates objects in repeated tabletop experiments from the Leeds Robotic Commands project."
 genre = "Science"
-file = "assets/robot-lab.mp4"
-breaks = "auto"
+file = "assets/club.mp4"
+breaks = [36.0, 76.0]
+break_duration = [20, 4]
 
 # ---- Ads. The viewer's `device` (set in the player's settings) decides which colour ads they get.
-# ---- Every break = 2 colour ads for that device + the Amagi ad for everybody.
-# `position` = play order inside the break (1 first). 4 s colour ads, 20 s Amagi ad.
+# ---- Each break plays one ad between segments of the main programmes, in randomized order.
 [[ad]]
 id = "laptop-orange"
 advertiser = "Laptop Ad 1 (orange)"
 file = "assets/ad_laptop_orange.mp4"
 targeting = { geo = [], device = ["laptop"] }   # empty list = any
-position = 1
 
 [[ad]]
 id = "laptop-purple"
 advertiser = "Laptop Ad 2 (purple)"
 file = "assets/ad_laptop_purple.mp4"
 targeting = { geo = [], device = ["laptop"] }
-position = 2
 
 [[ad]]
 id = "mobile-green"
 advertiser = "Mobile Ad 1 (green)"
 file = "assets/ad_mobile_green.mp4"
 targeting = { geo = [], device = ["mobile"] }
-position = 1
 
 [[ad]]
 id = "mobile-blue"
 advertiser = "Mobile Ad 2 (blue)"
 file = "assets/ad_mobile_blue.mp4"
 targeting = { geo = [], device = ["mobile"] }
-position = 2
 
 [[ad]]
 id = "amagi"
 advertiser = "Amagi"
 file = "assets/ad_amagi.mp4"               # made by: python scripts/fetch_amagi_ad.py  (YouTube 36 s - 55 s)
 targeting = { geo = [], device = [] }       # plays for every device
-position = 3
 
 [schedule]
-order = ["codecs101", "campus-news", "robot-lab"]   # looped forever
+order = ["lecture", "campus-news", "club"]   # looped forever

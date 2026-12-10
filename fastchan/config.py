@@ -85,8 +85,14 @@ def validate(ch: Channel) -> list[str]:
         if b != "auto" and not (isinstance(b, list) and all(isinstance(x, (int, float)) for x in b)):
             e.append(f"program {p.get('id')}: breaks must be 'auto' or a list of seconds")
         bd = p.get("break_duration", ch["ads"]["default_break_duration"])
-        if bd % seg:
-            e.append(f"program {p.get('id')}: break_duration {bd} must be a multiple of segment_duration {seg}")
+        if isinstance(bd, list):
+            if b == "auto" or not isinstance(b, list) or len(bd) != len(b):
+                e.append(f"program {p.get('id')}: break_duration list length must match breaks list")
+            for x in bd:
+                if not isinstance(x, int) or x <= 0 or x % seg:
+                    e.append(f"program {p.get('id')}: break_duration {x} must be a positive multiple of segment_duration {seg}")
+        elif bd <= 0 or bd % seg:
+            e.append(f"program {p.get('id')}: break_duration {bd} must be a positive multiple of segment_duration {seg}")
     for o in ch["schedule"]["order"]:
         if o not in ids:
             e.append(f"schedule.order: unknown program {o!r}")

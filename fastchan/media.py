@@ -136,6 +136,10 @@ def conform(ch: Channel, src: Path, out_dir: Path, cut_points: list[float], targ
     return segs
 
 
+def _norm_break_duration(val) -> int | list[int]:
+    return [int(x) for x in val] if isinstance(val, list) else int(val)
+
+
 def prepare(ch: Channel, log=print) -> dict:
     """Conform every asset and write the catalog (work_dir/catalog.json)."""
     seg = ch.seg
@@ -158,8 +162,9 @@ def prepare(ch: Channel, log=print) -> dict:
                 idx.append(i)
             else:
                 log(f"{p['id']}: break at {b}s ignored (no segment boundary near it)")
+        bd = _norm_break_duration(p.get("break_duration", ch["ads"]["default_break_duration"]))
         cat["programs"][p["id"]] = {"title": p["title"], "segments": segs, "break_before_segment": idx,
-                                    "break_duration": int(p.get("break_duration", ch["ads"]["default_break_duration"])),
+                                    "break_duration": bd,
                                     "duration": round(sum(s["duration"] for s in segs), 3)}
         log(f"{p['id']}: {len(segs)} segments, breaks before segments {idx}")
     for a in ch["ad"]:
@@ -176,7 +181,11 @@ def prepare(ch: Channel, log=print) -> dict:
     slate = ch.file(ch["slate"]["file"])
     segs = conform(ch, slate, work / "media" / "slate", [], video_timing=True)
     cat["slate"] = {"segments": segs, "duration": round(sum(s["duration"] for s in segs), 3)}
-    max_break = max([v["break_duration"] for v in cat["programs"].values()] + [0])
+    max_break = max(
+        [x for v in cat["programs"].values()
+         for x in (v["break_duration"] if isinstance(v["break_duration"], list) else [v["break_duration"]])]
+        + [0]
+    )
     slots = max_break // seg
     if len(segs) < slots or any(not math.isclose(s["duration"], seg, abs_tol=0.001) for s in segs[:slots]):
         raise ValueError(f"slate needs {slots} complete {seg}s video segments for the longest break")
@@ -194,10 +203,10 @@ def load_catalog(ch: Channel) -> dict:
     stale = [f"ad '{a['id']}' is not in the catalog" for a in ch["ad"] if a["id"] not in cat["ads"]]
     for prog in ch["program"]:
         c = cat["programs"].get(prog["id"])
-        want = int(prog.get("break_duration", ch["ads"]["default_break_duration"]))
+        want = _norm_break_duration(prog.get("break_duration", ch["ads"]["default_break_duration"]))
         if c is None:
             stale.append(f"program '{prog['id']}' is not in the catalog")
-        elif int(c["break_duration"]) != want:
+        elif _norm_break_duration(c["break_duration"]) != want:
             stale.append(f"program '{prog['id']}' break is {c['break_duration']}s in the catalog but {want}s in channel.toml")
     if stale:
         raise ValueError("catalog is out of date vs channel.toml (" + "; ".join(stale) + "). Run `fastchan prepare` and start again.")

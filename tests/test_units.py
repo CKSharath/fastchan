@@ -281,3 +281,49 @@ def test_ssai_keeps_numbering(world):
     assert any("/ssai/ad/" in s["uri"] for s in b.segs)
     c = parse(hls.sgai(tl, now, 6, "s1"), "http://x/")
     assert any("com.apple.hls.interstitial" in t for s in c.segs for t in s["tags"])
+
+
+def test_per_break_durations_and_randomized_rotation(tmp_path):
+    import tomllib
+    from fastchan.config import validate
+    from fastchan.media import load_catalog
+
+    data = _merge(DEFAULTS, tomllib.loads(EXAMPLE))
+    data["program"] = [{
+        "id": "p1", "title": "Show", "file": "p1.mp4", "breaks": [12.0, 24.0], "break_duration": [4, 20],
+    }]
+    data["schedule"] = {"order": ["p1"]}
+    data["ad"] = [
+        {"id": "a1", "file": "a1.mp4", "targeting": {"device": ["laptop"]}},
+        {"id": "a2", "file": "a2.mp4", "targeting": {"device": ["laptop"]}},
+        {"id": "a20", "file": "a20.mp4", "targeting": {}},
+    ]
+    ch = Channel(tmp_path, data)
+    assert validate(ch) == []
+    cat = {
+        "segment_duration": SEG,
+        "programs": {"p1": {"title": "Show", "segments": segs(10), "break_before_segment": [3, 6], "break_duration": [4, 20]}},
+        "ads": {
+            "a1": {"duration": 4, "segments": segs(1, 4.0)},
+            "a2": {"duration": 4, "segments": segs(1, 4.0)},
+            "a20": {"duration": 20, "segments": segs(5, 4.0)},
+        },
+        "slate": {"segments": segs(15, 4.0), "duration": 60},
+    }
+    ch.work.mkdir(parents=True, exist_ok=True)
+    (ch.work / "catalog.json").write_text(json.dumps(cat))
+    loaded = load_catalog(ch)
+    tl = build(ch, loaded)
+    assert tl.breaks_per_loop == 2
+    assert [s.brk_dur for s in tl.segs if s.brk is not None] == [4.0, 20.0, 20.0, 20.0, 20.0, 20.0]
+
+    ads = AdServer(ch, loaded)
+    first_picks = set()
+    for i in range(12):
+        s = ads.session(f"s{i}", device="laptop")
+        assert ads.decide(s, 0, 20) == ["a20"]
+        p1 = ads.decide(s, 1, 4)
+        p2 = ads.decide(s, 2, 4)
+        assert sorted(p1 + p2) == ["a1", "a2"]
+        first_picks.add(p1[0])
+    assert first_picks == {"a1", "a2"}
