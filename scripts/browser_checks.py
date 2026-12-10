@@ -65,7 +65,7 @@ def record_case(browser, ch, cat, tl, output, script, name, mode, action, no_fil
                     return ended >= 0 && playbackEvents.slice(ended + 1).some(e =>
                         e.event === 'FRAG_CHANGED' && e.fragment?.includes('/media/') &&
                         !e.fragment.includes('/media/slate/') && !e.fragment.includes('/media/ads/'));
-                }""", timeout=25000)
+                }""", timeout=50000)   # no-fill: the 28 s house slate must play out first
             if mode == "ssai":
                 page.wait_for_function("document.querySelector('#state').textContent === 'AD'", timeout=55000)
                 if action == "stop":
