@@ -164,6 +164,9 @@ def prepare(ch: Channel, log=print) -> dict:
         log(f"{p['id']}: {len(segs)} segments, breaks before segments {idx}")
     for a in ch["ad"]:
         src = ch.file(a["file"])
+        if not src.exists():
+            hint = "  ->  run: python scripts/fetch_amagi_ad.py" if "amagi" in a["id"].lower() else ""
+            raise FileNotFoundError(f"ad '{a['id']}': file {src} not found (see [[ad]] in channel.toml){hint}")
         target = max(seg, round(duration(src) / seg) * seg)
         segs = conform(ch, src, work / "media" / "ads" / a["id"], [], target=float(target), video_timing=True)
         if len(segs) != target // seg or any(not math.isclose(s["duration"], seg, abs_tol=0.001) for s in segs):
@@ -185,4 +188,17 @@ def load_catalog(ch: Channel) -> dict:
     p = ch.work / "catalog.json"
     if not p.exists():
         raise FileNotFoundError(f"{p} missing: run `fastchan prepare` first")
-    return json.loads(p.read_text())
+    cat = json.loads(p.read_text())
+    # channel.toml edited but `fastchan prepare` not re-run -> the catalog silently disagrees with the config
+    # (new ads are unknown to the ad server, so breaks play no ads). Fail loudly instead.
+    stale = [f"ad '{a['id']}' is not in the catalog" for a in ch["ad"] if a["id"] not in cat["ads"]]
+    for prog in ch["program"]:
+        c = cat["programs"].get(prog["id"])
+        want = int(prog.get("break_duration", ch["ads"]["default_break_duration"]))
+        if c is None:
+            stale.append(f"program '{prog['id']}' is not in the catalog")
+        elif int(c["break_duration"]) != want:
+            stale.append(f"program '{prog['id']}' break is {c['break_duration']}s in the catalog but {want}s in channel.toml")
+    if stale:
+        raise ValueError("catalog is out of date vs channel.toml (" + "; ".join(stale) + "). Run `fastchan prepare` and start again.")
+    return cat
